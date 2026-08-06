@@ -9,15 +9,49 @@ export type StoredProgress = {
   positionSeconds: number;
 };
 
+let schemaPromise: Promise<void> | null = null;
+
 function getSql() {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) return null;
   return neon(databaseUrl);
 }
 
+async function initializeSchema() {
+  const sql = getSql();
+  if (!sql) return;
+
+  await sql`
+    CREATE TABLE IF NOT EXISTS course_progress (
+      user_id TEXT NOT NULL,
+      course_id TEXT NOT NULL CHECK (course_id IN ('immersion', 'career')),
+      lesson_id TEXT NOT NULL,
+      completed BOOLEAN NOT NULL DEFAULT FALSE,
+      position_seconds INTEGER NOT NULL DEFAULT 0 CHECK (position_seconds >= 0),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (user_id, course_id)
+    )
+  `;
+}
+
+async function prepareProgressSchema() {
+  if (!getSql()) return;
+
+  if (!schemaPromise) {
+    schemaPromise = initializeSchema().catch((error) => {
+      schemaPromise = null;
+      throw error;
+    });
+  }
+
+  await schemaPromise;
+}
+
 export async function readProgress(userId: string, courseId: CourseId) {
   const sql = getSql();
   if (!sql) return null;
+
+  await prepareProgressSchema();
 
   const rows = await sql`
     SELECT course_id, lesson_id, completed, position_seconds
@@ -42,6 +76,8 @@ export async function writeProgress(userId: string, progress: StoredProgress) {
   if (!sql) {
     throw new Error("DATABASE_URL não configurada.");
   }
+
+  await prepareProgressSchema();
 
   await sql`
     INSERT INTO course_progress (
