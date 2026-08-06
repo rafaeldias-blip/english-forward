@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
+import { isAuthConfigured } from "@/lib/access";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "English Forward",
+  description: "Imersão em inglês, carreira e preparação para EF SET e TOEIC."
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const content = isAuthConfigured() ? (
+    <ClerkProvider dynamic>{children}</ClerkProvider>
+  ) : (
+    children
+  );
+
+  return (
+    <html lang="pt-BR">
+      <body>{content}</body>
+    </html>
+  );
+}
