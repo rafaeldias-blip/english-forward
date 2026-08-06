@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { UserButton } from "@clerk/nextjs";
+import Link from "next/link";
 import {
   BarChart3,
   BookOpen,
@@ -21,6 +22,7 @@ import {
   Repeat2,
   ShieldCheck,
   Sparkles,
+  Users,
   X
 } from "lucide-react";
 import { courses, findLesson, type CourseId } from "@/lib/course-data";
@@ -29,6 +31,7 @@ import type { StoredProgress } from "@/lib/progress";
 type DashboardProps = {
   preview?: boolean;
   userName: string;
+  isAdmin?: boolean;
   initialProgress?: Record<CourseId, StoredProgress | null>;
 };
 
@@ -46,7 +49,7 @@ function formatPosition(seconds: number) {
   return `${minutes}:${remainingSeconds}`;
 }
 
-export function CourseDashboard({ preview = false, userName, initialProgress }: DashboardProps) {
+export function CourseDashboard({ preview = false, userName, isAdmin = false, initialProgress }: DashboardProps) {
   const [courseId, setCourseId] = useState<CourseId>("immersion");
   const [selectedLessonId, setSelectedLessonId] = useState(
     initialProgress?.immersion?.lessonId ?? "i-06"
@@ -250,7 +253,14 @@ export function CourseDashboard({ preview = false, userName, initialProgress }: 
               {preview ? (
                 <span className="preview-badge"><LockKeyhole size={14} /> Demonstração segura</span>
               ) : (
-                <UserButton />
+                <>
+                  {isAdmin && (
+                    <Link className="admin-access-link" href="/admin">
+                      <Users size={16} /> Gerenciar acessos
+                    </Link>
+                  )}
+                  <UserButton />
+                </>
               )}
             </div>
           </header>

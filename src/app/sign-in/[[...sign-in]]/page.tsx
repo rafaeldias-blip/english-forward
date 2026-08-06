@@ -19,7 +19,7 @@ export default function SignInPage() {
       </section>
       <section className="auth-panel">
         {configured ? (
-          <SignIn routing="path" path="/sign-in" forceRedirectUrl="/dashboard" />
+          <SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" forceRedirectUrl="/dashboard" />
         ) : (
           <div className="configuration-card">
             <strong>Login pronto para configuração</strong>

@@ -9,3 +9,15 @@ CREATE TABLE IF NOT EXISTS course_progress (
 );
 
 CREATE INDEX IF NOT EXISTS course_progress_user_idx ON course_progress (user_id);
+
+CREATE TABLE IF NOT EXISTS course_access_members (
+  email TEXT PRIMARY KEY,
+  role TEXT NOT NULL CHECK (role IN ('admin', 'student')),
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_by TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS course_access_members_active_idx
+  ON course_access_members (active, role);
