@@ -1,0 +1,467 @@
+{
+  "books": [
+    {
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "level": "A2 com leitura guiada",
+      "description": "Capítulos curtos para observar descrições, perguntas e diálogos.",
+      "url": "https://www.gutenberg.org/ebooks/11"
+    },
+    {
+      "title": "The Wonderful Wizard of Oz",
+      "author": "L. Frank Baum",
+      "level": "A2-B1 com apoio de áudio",
+      "description": "Narrativa clara para ampliar vocabulário de ações, lugares e sentimentos.",
+      "url": "https://www.gutenberg.org/ebooks/55"
+    },
+    {
+      "title": "The Secret Garden",
+      "author": "Frances Hodgson Burnett",
+      "level": "A2-B1 em leitura extensiva",
+      "description": "Boa ponte para textos mais longos, descrições e desenvolvimento de personagens.",
+      "url": "https://www.gutenberg.org/ebooks/17396"
+    }
+  ],
+  "lessons": {
+    "i-01": {
+      "objective": "Cumprimentar, apresentar-se e encerrar uma primeira conversa com naturalidade.",
+      "theory": [
+        "Use Hello ou Hi para abrir a conversa; Good morning, Good afternoon e Good evening dependem do horário.",
+        "My name is... e I'm... apresentam seu nome. Nice to meet you responde a uma apresentação.",
+        "Em inglês real, contrações como I'm e you're são mais comuns na fala do que as formas completas."
+      ],
+      "vocabulary": [
+        {"term": "Hi", "meaning": "Oi", "example": "Hi, I'm Rafael."},
+        {"term": "Nice to meet you", "meaning": "Prazer em conhecer você", "example": "Nice to meet you, Clara."},
+        {"term": "How are you?", "meaning": "Como você está?", "example": "Hi, how are you?"},
+        {"term": "I'm fine", "meaning": "Estou bem", "example": "I'm fine, thanks."},
+        {"term": "See you", "meaning": "Até mais", "example": "See you tomorrow."}
+      ],
+      "examples": ["Hello! My name is Rafael.", "Hi, I'm Clara. Nice to meet you.", "I'm fine, thanks. And you?"],
+      "practice": ["Diga seu nome três vezes sem ler.", "Troque Hi por Good afternoon e repita.", "Grave uma apresentação de 20 segundos."],
+      "speaking": {"prompt": "Apresente-se como se estivesse conhecendo um colega.", "target": "Hello, my name is Rafael. Nice to meet you.", "tip": "Fale em blocos: Hello | my name is Rafael | nice to meet you."},
+      "listening": {"text": "Hi! My name is Emma. I'm from Canada. Nice to meet you.", "translation": "Oi! Meu nome é Emma. Sou do Canadá. Prazer em conhecer você.", "keywords": ["name", "from", "Canada"], "question": "Qual é o nome e o país da pessoa?", "answer": "O nome é Emma e ela é do Canadá."},
+      "music": {"title": "What a Wonderful World", "artist": "Louis Armstrong", "url": "https://www.youtube.com/results?search_query=Louis+Armstrong+What+a+Wonderful+World+official", "study": "Escute cumprimentos implícitos e palavras positivas; não tente traduzir tudo."}
+    },
+    "i-02": {
+      "objective": "Usar o verbo to be para falar de identidade, origem, profissão e estado.",
+      "theory": [
+        "No presente, use am com I, is com he/she/it e are com you/we/they.",
+        "A negativa recebe not: I'm not tired; she isn't here; they aren't ready.",
+        "Na pergunta, o verbo vem antes do sujeito: Are you ready? Is she at work?"
+      ],
+      "vocabulary": [
+        {"term": "ready", "meaning": "pronto", "example": "I'm ready."},
+        {"term": "busy", "meaning": "ocupado", "example": "She is busy."},
+        {"term": "from", "meaning": "de/originário de", "example": "We are from Brazil."},
+        {"term": "at work", "meaning": "no trabalho", "example": "He is at work."},
+        {"term": "tired", "meaning": "cansado", "example": "They are tired."}
+      ],
+      "examples": ["I am Brazilian.", "She isn't at home.", "Are they ready for the class?"],
+      "practice": ["Crie três frases: uma com am, uma com is e uma com are.", "Transforme cada frase em negativa.", "Transforme duas frases em perguntas."],
+      "speaking": {"prompt": "Diga seu nome, país e profissão usando to be.", "target": "I am Rafael. I am from Brazil. I am a professional.", "tip": "Na fala, prefira I'm: I'm Rafael. I'm from Brazil."},
+      "listening": {"text": "My name is Daniel. I'm a designer and I'm from Recife. Today, I'm very busy.", "translation": "Meu nome é Daniel. Sou designer e sou de Recife. Hoje estou muito ocupado.", "keywords": ["designer", "Recife", "busy"], "question": "Qual é a profissão e como Daniel está hoje?", "answer": "Ele é designer e está muito ocupado."},
+      "music": {"title": "I'm Yours", "artist": "Jason Mraz", "url": "https://www.youtube.com/results?search_query=Jason+Mraz+I%27m+Yours+official", "study": "Perceba a contração I'm e acompanhe apenas as palavras que reconhecer."}
+    },
+    "i-03": {
+      "objective": "Formar perguntas simples que mantêm uma conversa em movimento.",
+      "theory": [
+        "What pede informação; Where pede lugar; Who pede pessoa; When pede tempo; Why pede motivo; How pede modo ou estado.",
+        "Com to be: Where are you from? Com outros verbos no presente: What do you do?",
+        "Perguntas curtas funcionam melhor quando você acrescenta uma continuação: Really? What do you like about it?"
+      ],
+      "vocabulary": [
+        {"term": "What", "meaning": "o que/qual", "example": "What is your name?"},
+        {"term": "Where", "meaning": "onde", "example": "Where do you live?"},
+        {"term": "Who", "meaning": "quem", "example": "Who is she?"},
+        {"term": "When", "meaning": "quando", "example": "When is the meeting?"},
+        {"term": "How", "meaning": "como", "example": "How do you study?"}
+      ],
+      "examples": ["Where are you from?", "What do you do?", "How do you practice English?"],
+      "practice": ["Faça uma pergunta com cada palavra interrogativa.", "Responda em uma frase completa.", "Crie uma pergunta de continuação para cada resposta."],
+      "speaking": {"prompt": "Pergunte o nome, a cidade e a profissão de uma pessoa.", "target": "What is your name? Where do you live? What do you do?", "tip": "Suba levemente a entonação no fim e mantenha cada pergunta curta."},
+      "listening": {"text": "Where do you live? I live in Fortaleza. What do you do? I work with technology.", "translation": "Onde você mora? Moro em Fortaleza. O que você faz? Trabalho com tecnologia.", "keywords": ["live", "Fortaleza", "technology"], "question": "Onde a pessoa mora e com o que trabalha?", "answer": "Ela mora em Fortaleza e trabalha com tecnologia."},
+      "music": {"title": "Where Are You Going", "artist": "Dave Matthews Band", "url": "https://www.youtube.com/results?search_query=Dave+Matthews+Band+Where+Are+You+Going+official", "study": "Identifique Where are you e observe a redução sonora entre as palavras."}
+    },
+    "i-04": {
+      "objective": "Entender e informar números, horários, telefone, idade e datas básicas.",
+      "theory": [
+        "Para horas exatas: It's three o'clock. Para minutos: It's three fifteen ou It's a quarter past three.",
+        "Números terminados em -teen e -ty contrastam na sílaba forte: thirteen e thirty.",
+        "Telefones são ditos dígito a dígito; zero pode soar zero ou oh."
+      ],
+      "vocabulary": [
+        {"term": "o'clock", "meaning": "em ponto", "example": "It's eight o'clock."},
+        {"term": "half past", "meaning": "e meia", "example": "It's half past nine."},
+        {"term": "quarter", "meaning": "quinze minutos", "example": "It's a quarter to ten."},
+        {"term": "phone number", "meaning": "número de telefone", "example": "What's your phone number?"},
+        {"term": "years old", "meaning": "anos de idade", "example": "I'm thirty years old."}
+      ],
+      "examples": ["The class starts at seven thirty.", "My number is five five, nine eight...", "I'm thirty-two years old."],
+      "practice": ["Leia cinco horários em voz alta.", "Dite um telefone real ou fictício.", "Compare thirteen/thirty e fourteen/forty."],
+      "speaking": {"prompt": "Informe a hora da aula e um telefone fictício.", "target": "The class starts at seven thirty. My phone number is five five nine eight.", "tip": "Faça uma pequena pausa entre blocos de números."},
+      "listening": {"text": "The appointment is at two forty-five. Please call me at five five, nine nine, eight two.", "translation": "O compromisso é às duas e quarenta e cinco. Por favor, ligue para cinco cinco, nove nove, oito dois.", "keywords": ["two forty-five", "call", "five five"], "question": "Qual é o horário do compromisso?", "answer": "O compromisso é às 2:45."},
+      "music": {"title": "Eight Days a Week", "artist": "The Beatles", "url": "https://www.youtube.com/results?search_query=The+Beatles+Eight+Days+a+Week+official", "study": "Procure números e expressões de frequência sem acompanhar a letra completa."}
+    },
+    "i-05": {
+      "objective": "Nomear objetos e localizar pessoas e coisas em espaços cotidianos.",
+      "theory": [
+        "Use this/these para perto e that/those para longe; o singular e o plural precisam concordar.",
+        "There is apresenta uma coisa; there are apresenta duas ou mais.",
+        "Preposições básicas: in, on, under, next to, between e behind."
+      ],
+      "vocabulary": [
+        {"term": "desk", "meaning": "mesa de trabalho", "example": "The laptop is on the desk."},
+        {"term": "shelf", "meaning": "prateleira", "example": "The books are on the shelf."},
+        {"term": "next to", "meaning": "ao lado de", "example": "The chair is next to the desk."},
+        {"term": "between", "meaning": "entre", "example": "The bank is between the stores."},
+        {"term": "behind", "meaning": "atrás", "example": "The keys are behind the box."}
+      ],
+      "examples": ["There is a notebook on the table.", "Those chairs are near the window.", "The pharmacy is next to the bank."],
+      "practice": ["Escolha cinco objetos e diga onde estão.", "Use there is e there are em frases diferentes.", "Descreva uma foto por 30 segundos."],
+      "speaking": {"prompt": "Descreva onde estão o notebook, a cadeira e os livros.", "target": "The notebook is on the desk. The chair is next to it. The books are on the shelf.", "tip": "Comece por The object is... e acrescente o lugar."},
+      "listening": {"text": "There is a small café next to the station. The bus stop is in front of the café.", "translation": "Há um pequeno café ao lado da estação. O ponto de ônibus fica em frente ao café.", "keywords": ["café", "station", "bus stop"], "question": "Onde fica o ponto de ônibus?", "answer": "Em frente ao café."},
+      "music": {"title": "Our House", "artist": "Madness", "url": "https://www.youtube.com/results?search_query=Madness+Our+House+official", "study": "Observe palavras de casa e localização; anote somente cinco palavras reconhecidas."}
+    },
+    "i-06": {
+      "objective": "Descrever aparência, personalidade e características de pessoas e lugares.",
+      "theory": [
+        "Adjetivos normalmente vêm antes do substantivo: a quiet place, a friendly person.",
+        "Com to be, o adjetivo vem depois: She is friendly. The city is busy.",
+        "Evite traduzir literalmente ter para aparência: She has curly hair, mas She is tall."
+      ],
+      "vocabulary": [
+        {"term": "friendly", "meaning": "amigável", "example": "My colleague is friendly."},
+        {"term": "quiet", "meaning": "tranquilo/silencioso", "example": "This neighborhood is quiet."},
+        {"term": "crowded", "meaning": "lotado", "example": "The market is crowded."},
+        {"term": "curly hair", "meaning": "cabelo cacheado", "example": "She has curly hair."},
+        {"term": "tall", "meaning": "alto", "example": "He is tall."}
+      ],
+      "examples": ["She is friendly and very patient.", "He has short black hair.", "The city center is busy but interesting."],
+      "practice": ["Descreva uma pessoa sem dizer o nome.", "Descreva um lugar usando três adjetivos.", "Compare um lugar tranquilo e um lugar movimentado."],
+      "speaking": {"prompt": "Descreva uma pessoa e um lugar que você conhece.", "target": "My friend is friendly and patient. My neighborhood is quiet and safe.", "tip": "Use duas frases curtas em vez de uma frase longa."},
+      "listening": {"text": "Laura is tall and she has curly brown hair. She lives in a quiet neighborhood near the beach.", "translation": "Laura é alta e tem cabelo castanho cacheado. Ela mora em um bairro tranquilo perto da praia.", "keywords": ["tall", "curly", "quiet"], "question": "Como Laura é e onde ela mora?", "answer": "Ela é alta, tem cabelo cacheado e mora perto da praia."},
+      "music": {"title": "Beautiful", "artist": "Christina Aguilera", "url": "https://www.youtube.com/results?search_query=Christina+Aguilera+Beautiful+official", "study": "Identifique adjetivos usados para descrever pessoas e sentimentos."}
+    },
+    "i-07": {
+      "objective": "Apresentar sua casa e seu bairro usando vocabulário espacial útil.",
+      "theory": [
+        "Rooms são cômodos; bedroom, living room, kitchen e bathroom são os mais frequentes.",
+        "Para bairro, combine there is/are com lugares: There is a park near my house.",
+        "Use but para contraste e and para adicionar: small but comfortable; quiet and safe."
+      ],
+      "vocabulary": [
+        {"term": "living room", "meaning": "sala de estar", "example": "The living room is bright."},
+        {"term": "neighborhood", "meaning": "bairro", "example": "My neighborhood is safe."},
+        {"term": "nearby", "meaning": "nas proximidades", "example": "There is a bakery nearby."},
+        {"term": "comfortable", "meaning": "confortável", "example": "My room is comfortable."},
+        {"term": "corner", "meaning": "esquina", "example": "The store is on the corner."}
+      ],
+      "examples": ["My apartment has two bedrooms.", "There is a park near my house.", "The neighborhood is busy but safe."],
+      "practice": ["Desenhe uma planta simples e nomeie os cômodos.", "Escreva cinco frases sobre seu bairro.", "Fale por 45 segundos usando and e but."],
+      "speaking": {"prompt": "Apresente sua casa e um lugar próximo.", "target": "My home is small but comfortable. There is a supermarket near my house.", "tip": "Agrupe as ideias em casa primeiro e bairro depois."},
+      "listening": {"text": "I live in a small apartment. There are two bedrooms, and there is a bakery across the street.", "translation": "Moro em um apartamento pequeno. Há dois quartos e existe uma padaria do outro lado da rua.", "keywords": ["apartment", "bedrooms", "bakery"], "question": "O que existe do outro lado da rua?", "answer": "Uma padaria."},
+      "music": {"title": "Home", "artist": "Michael Bublé", "url": "https://www.youtube.com/results?search_query=Michael+Buble+Home+official", "study": "Escute palavras ligadas a casa, distância e sentimento de pertencimento."}
+    },
+    "i-08": {
+      "objective": "Falar da rotina e da frequência de ações usando o present simple.",
+      "theory": [
+        "Use a forma base com I/you/we/they. Com he/she/it, normalmente acrescente -s: she works.",
+        "Do/does formam perguntas; don't/doesn't formam negativas.",
+        "Advérbios de frequência vêm antes do verbo principal: I usually study; mas depois de to be: I'm usually tired."
+      ],
+      "vocabulary": [
+        {"term": "wake up", "meaning": "acordar", "example": "I wake up at six."},
+        {"term": "usually", "meaning": "geralmente", "example": "I usually work from home."},
+        {"term": "sometimes", "meaning": "às vezes", "example": "She sometimes studies at night."},
+        {"term": "commute", "meaning": "deslocar-se ao trabalho", "example": "He commutes by bus."},
+        {"term": "go to bed", "meaning": "ir dormir", "example": "We go to bed at eleven."}
+      ],
+      "examples": ["I start work at eight.", "She doesn't drink coffee.", "What time do you study English?"],
+      "practice": ["Monte uma linha do tempo do seu dia.", "Inclua always, usually e sometimes.", "Faça e responda três perguntas com do."],
+      "speaking": {"prompt": "Conte sua rotina da manhã em três frases.", "target": "I wake up at six. I usually have coffee. I start work at eight.", "tip": "Mantenha a ordem cronológica e destaque os horários."},
+      "listening": {"text": "I usually wake up at six thirty. I have breakfast, check my messages, and start work at eight.", "translation": "Geralmente acordo às seis e meia. Tomo café, verifico minhas mensagens e começo a trabalhar às oito.", "keywords": ["wake up", "breakfast", "start work"], "question": "A que horas a pessoa começa a trabalhar?", "answer": "Às oito."},
+      "music": {"title": "Friday I'm in Love", "artist": "The Cure", "url": "https://www.youtube.com/results?search_query=The+Cure+Friday+I%27m+in+Love+official", "study": "Use os dias da semana como âncoras e acompanhe a repetição."}
+    },
+    "i-09": {
+      "objective": "Pedir comida, comprar itens e falar de quantidades com clareza.",
+      "theory": [
+        "Countable nouns usam a/an e números; uncountable nouns usam some, much ou recipientes.",
+        "How many pergunta quantidade contável; how much pergunta quantidade incontável ou preço.",
+        "Pedidos educados usam I'd like... ou Can I have...?"
+      ],
+      "vocabulary": [
+        {"term": "I'd like", "meaning": "eu gostaria", "example": "I'd like a coffee, please."},
+        {"term": "How much", "meaning": "quanto", "example": "How much is this?"},
+        {"term": "a bottle of", "meaning": "uma garrafa de", "example": "A bottle of water."},
+        {"term": "receipt", "meaning": "recibo", "example": "Can I have the receipt?"},
+        {"term": "anything else", "meaning": "mais alguma coisa", "example": "Anything else?"}
+      ],
+      "examples": ["I'd like two sandwiches, please.", "How much is the orange juice?", "Can I have a bottle of water?"],
+      "practice": ["Monte um pedido com bebida e comida.", "Pergunte o preço de três itens.", "Simule cliente e atendente por um minuto."],
+      "speaking": {"prompt": "Faça um pedido simples em uma cafeteria.", "target": "I'd like a coffee and a sandwich, please. How much is it?", "tip": "Use please no fim e fale I'd like como um bloco."},
+      "listening": {"text": "Can I have two coffees and one cheese sandwich, please? That's twelve dollars. Anything else?", "translation": "Posso pedir dois cafés e um sanduíche de queijo? São doze dólares. Mais alguma coisa?", "keywords": ["two coffees", "sandwich", "twelve dollars"], "question": "Quanto custa o pedido?", "answer": "Doze dólares."},
+      "music": {"title": "Banana Pancakes", "artist": "Jack Johnson", "url": "https://www.youtube.com/results?search_query=Jack+Johnson+Banana+Pancakes+official", "study": "Liste palavras de comida e observe o ritmo relaxado da pronúncia."}
+    },
+    "i-10": {
+      "objective": "Descrever ações que estão acontecendo agora com o present continuous.",
+      "theory": [
+        "Forme o present continuous com am/is/are + verbo-ing: I am working.",
+        "Use para ações temporárias ou em progresso neste momento.",
+        "Na negativa, acrescente not; na pergunta, antecipe am/is/are."
+      ],
+      "vocabulary": [
+        {"term": "working", "meaning": "trabalhando", "example": "I'm working now."},
+        {"term": "waiting", "meaning": "esperando", "example": "They are waiting outside."},
+        {"term": "wearing", "meaning": "vestindo", "example": "She is wearing a blue shirt."},
+        {"term": "happening", "meaning": "acontecendo", "example": "What is happening?"},
+        {"term": "right now", "meaning": "agora mesmo", "example": "He is driving right now."}
+      ],
+      "examples": ["I'm studying English now.", "They aren't watching TV.", "What are you doing?"],
+      "practice": ["Olhe ao redor e descreva três ações.", "Transforme duas frases em perguntas.", "Compare sua rotina com o que faz agora."],
+      "speaking": {"prompt": "Diga o que você e outras pessoas estão fazendo agora.", "target": "I am studying English. My family is watching television. We are relaxing at home.", "tip": "Não esqueça am/is/are antes do verbo com -ing."},
+      "listening": {"text": "It's raining outside. People are carrying umbrellas, and a bus is stopping near the station.", "translation": "Está chovendo lá fora. As pessoas estão carregando guarda-chuvas e um ônibus está parando perto da estação.", "keywords": ["raining", "umbrellas", "bus"], "question": "O que as pessoas estão carregando?", "answer": "Guarda-chuvas."},
+      "music": {"title": "Singing in the Rain", "artist": "Gene Kelly", "url": "https://www.youtube.com/results?search_query=Gene+Kelly+Singing+in+the+Rain+official", "study": "Encontre verbos terminados em -ing e imite o ritmo de uma frase curta."}
+    },
+    "i-11": {
+      "objective": "Iniciar, sustentar e encerrar conversas curtas sem depender de tradução.",
+      "theory": [
+        "Use observação + pergunta: This place is busy today. Do you come here often?",
+        "Mostre escuta com respostas curtas: Really? That's interesting. Me too.",
+        "Para ganhar tempo, use Let me think ou That's a good question em vez de silêncio."
+      ],
+      "vocabulary": [
+        {"term": "Do you come here often?", "meaning": "Você vem aqui sempre?", "example": "Nice café. Do you come here often?"},
+        {"term": "Really?", "meaning": "Sério?", "example": "Really? That's interesting."},
+        {"term": "Me too", "meaning": "Eu também", "example": "I like music. Me too."},
+        {"term": "Let me think", "meaning": "Deixe-me pensar", "example": "Let me think... maybe Friday."},
+        {"term": "It was nice talking to you", "meaning": "Foi bom conversar com você", "example": "It was nice talking to you. See you!"}
+      ],
+      "examples": ["Hi, is this seat free?", "That's interesting. How did you start?", "It was nice talking to you."],
+      "practice": ["Crie três aberturas sobre o ambiente.", "Responda usando Really? e uma pergunta.", "Treine uma saída educada."],
+      "speaking": {"prompt": "Inicie uma conversa, faça uma pergunta e encerre com educação.", "target": "Hi, is this seat free? Do you come here often? It was nice talking to you.", "tip": "Pense em três blocos: abrir, continuar, encerrar."},
+      "listening": {"text": "Hi, is this your first class? Yes, it is. I'm a little nervous. Me too, but the teacher seems friendly.", "translation": "Oi, esta é sua primeira aula? Sim. Estou um pouco nervoso. Eu também, mas o professor parece amigável.", "keywords": ["first class", "nervous", "friendly"], "question": "Como as duas pessoas se sentem?", "answer": "As duas estão um pouco nervosas."},
+      "music": {"title": "You've Got a Friend in Me", "artist": "Randy Newman", "url": "https://www.youtube.com/results?search_query=Randy+Newman+You%27ve+Got+a+Friend+in+Me+official", "study": "Perceba expressões de amizade e pratique uma linha curta por shadowing."}
+    },
+    "i-12": {
+      "objective": "Usar séries com legenda em inglês para compreender contexto, som e intenção.",
+      "theory": [
+        "Primeira passagem: assista sem pausar e identifique quem, onde e qual é o problema.",
+        "Segunda passagem: use legenda em inglês e marque no máximo cinco blocos úteis.",
+        "Terceira passagem: repita uma fala curta por shadowing e depois conte a cena com suas palavras."
+      ],
+      "vocabulary": [
+        {"term": "What's going on?", "meaning": "O que está acontecendo?", "example": "Hey, what's going on?"},
+        {"term": "No way", "meaning": "De jeito nenhum/não acredito", "example": "No way! That's amazing."},
+        {"term": "I mean", "meaning": "quero dizer", "example": "I mean, we can try."},
+        {"term": "Hang on", "meaning": "espere", "example": "Hang on a second."},
+        {"term": "Sounds good", "meaning": "parece bom/combinado", "example": "Seven o'clock? Sounds good."}
+      ],
+      "examples": ["What's going on here?", "Hang on, I need my phone.", "Let's meet at seven. Sounds good."],
+      "practice": ["Assista a uma cena de 60-90 segundos sem legenda.", "Reassista com legenda em inglês e anote cinco blocos.", "Reconstrua a cena em quatro frases."],
+      "speaking": {"prompt": "Reconte uma cena curta usando começo, problema e final.", "target": "Two friends are talking. They have a problem, but they find a solution. In the end, they are happy.", "tip": "Não copie a legenda; conte a ideia com palavras simples."},
+      "listening": {"text": "Hang on, what's going on? We missed the bus. No way! The next one is in ten minutes. Okay, sounds good.", "translation": "Espere, o que está acontecendo? Perdemos o ônibus. Não acredito! O próximo é em dez minutos. Tudo bem, combinado.", "keywords": ["missed the bus", "ten minutes", "sounds good"], "question": "Qual é o problema e quando chega o próximo ônibus?", "answer": "Eles perderam o ônibus; o próximo chega em dez minutos."},
+      "music": {"title": "Count on Me", "artist": "Bruno Mars", "url": "https://www.youtube.com/results?search_query=Bruno+Mars+Count+on+Me+official", "study": "Faça três passagens: contexto, blocos úteis e shadowing de uma frase curta."}
+    },
+    "c-01": {
+      "objective": "Apresentar seu perfil profissional em um pitch claro de 30 segundos.",
+      "theory": [
+        "Estruture o pitch em presente, especialidade e valor: I work as..., I specialize in..., I help...",
+        "Use verbos de ação concretos e evite listas longas de adjetivos.",
+        "Termine indicando objetivo: I'm looking to grow in..."
+      ],
+      "vocabulary": [
+        {"term": "I work as", "meaning": "trabalho como", "example": "I work as a product analyst."},
+        {"term": "I specialize in", "meaning": "sou especialista em", "example": "I specialize in customer data."},
+        {"term": "background", "meaning": "experiência/formação", "example": "I have a background in finance."},
+        {"term": "strength", "meaning": "ponto forte", "example": "Communication is one of my strengths."},
+        {"term": "goal", "meaning": "objetivo", "example": "My goal is to lead global projects."}
+      ],
+      "examples": ["I work as a business analyst.", "I specialize in process improvement.", "My goal is to work with international teams."],
+      "practice": ["Escreva um pitch de quatro frases.", "Corte palavras genéricas e inclua um resultado.", "Grave versões de 30 e 15 segundos."],
+      "speaking": {"prompt": "Faça seu pitch profissional em três frases.", "target": "I work as a business analyst. I specialize in process improvement. My goal is to work with global teams.", "tip": "Destaque função, especialidade e objetivo."},
+      "listening": {"text": "I'm a customer success manager with five years of experience. I help teams improve retention and customer satisfaction.", "translation": "Sou gerente de sucesso do cliente com cinco anos de experiência. Ajudo equipes a melhorar retenção e satisfação.", "keywords": ["manager", "five years", "retention"], "question": "Qual é a função e o principal objetivo profissional?", "answer": "Gerente de sucesso do cliente; melhorar retenção e satisfação."},
+      "music": {"title": "Hall of Fame", "artist": "The Script", "url": "https://www.youtube.com/results?search_query=The+Script+Hall+of+Fame+official", "study": "Extraia vocabulário de metas, esforço e identidade profissional."}
+    },
+    "c-02": {
+      "objective": "Relatar experiência profissional com ações, contexto e resultados.",
+      "theory": [
+        "Use passado simples para projetos concluídos: I led, developed, improved.",
+        "A estrutura STAR organiza Situation, Task, Action e Result.",
+        "Quantifique quando possível: reduced costs by 15%, supported 200 clients."
+      ],
+      "vocabulary": [
+        {"term": "led", "meaning": "liderei", "example": "I led a team of six."},
+        {"term": "improved", "meaning": "melhorei", "example": "I improved the response time."},
+        {"term": "delivered", "meaning": "entreguei", "example": "We delivered the project early."},
+        {"term": "resulted in", "meaning": "resultou em", "example": "It resulted in higher sales."},
+        {"term": "responsible for", "meaning": "responsável por", "example": "I was responsible for reporting."}
+      ],
+      "examples": ["I led a process redesign project.", "We reduced response time by twenty percent.", "The project resulted in better customer satisfaction."],
+      "practice": ["Escolha uma conquista e organize-a em STAR.", "Inclua ao menos um número.", "Conte a história em 60 segundos."],
+      "speaking": {"prompt": "Descreva uma conquista com ação e resultado.", "target": "I led a small project and improved the process. As a result, we reduced response time by twenty percent.", "tip": "Use As a result para deixar o impacto claro."},
+      "listening": {"text": "Last year, I redesigned our onboarding process. The new workflow reduced training time by thirty percent.", "translation": "No ano passado, redesenhei nosso processo de integração. O novo fluxo reduziu o tempo de treinamento em trinta por cento.", "keywords": ["redesigned", "onboarding", "thirty percent"], "question": "Qual foi o resultado da mudança?", "answer": "O tempo de treinamento caiu trinta por cento."},
+      "music": {"title": "The Climb", "artist": "Miley Cyrus", "url": "https://www.youtube.com/results?search_query=Miley+Cyrus+The+Climb+official", "study": "Observe verbos de progresso e use-os para narrar sua trajetória."}
+    },
+    "c-03": {
+      "objective": "Escrever currículo e perfil do LinkedIn com linguagem objetiva e orientada a resultados.",
+      "theory": [
+        "Bullets fortes começam com action verbs e mostram resultado, escopo ou impacto.",
+        "Evite I nos bullets de currículo; use Led, Created, Increased, Supported.",
+        "No resumo do LinkedIn, combine especialidade, evidência e direção profissional."
+      ],
+      "vocabulary": [
+        {"term": "achieved", "meaning": "alcancei", "example": "Achieved 110% of the target."},
+        {"term": "managed", "meaning": "gerenciei", "example": "Managed a portfolio of clients."},
+        {"term": "implemented", "meaning": "implementei", "example": "Implemented a new dashboard."},
+        {"term": "increased", "meaning": "aumentei", "example": "Increased conversion by 12%."},
+        {"term": "stakeholders", "meaning": "partes interessadas", "example": "Presented results to stakeholders."}
+      ],
+      "examples": ["Managed a portfolio of 40 accounts.", "Implemented a dashboard that reduced manual work.", "Data analyst focused on customer behavior and growth."],
+      "practice": ["Reescreva três responsabilidades como resultados.", "Inclua métricas verificáveis.", "Crie um resumo de LinkedIn com 50 palavras."],
+      "speaking": {"prompt": "Leia um bullet do seu currículo como uma conquista oral.", "target": "I implemented a new dashboard that reduced manual work and improved reporting accuracy.", "tip": "Ao falar, recoloque I antes do verbo de ação."},
+      "listening": {"text": "Her profile highlights measurable results. She managed key accounts and increased customer retention by eighteen percent.", "translation": "O perfil dela destaca resultados mensuráveis. Ela gerenciou contas-chave e aumentou a retenção em dezoito por cento.", "keywords": ["measurable", "accounts", "retention"], "question": "Qual métrica aparece no perfil?", "answer": "A retenção aumentou dezoito por cento."},
+      "music": {"title": "Unwritten", "artist": "Natasha Bedingfield", "url": "https://www.youtube.com/results?search_query=Natasha+Bedingfield+Unwritten+official", "study": "Observe vocabulário de trajetória e transforme duas ideias em frases profissionais."}
+    },
+    "c-04": {
+      "objective": "Responder perguntas essenciais de entrevista com clareza, evidência e concisão.",
+      "theory": [
+        "Tell me about yourself pede um resumo profissional, não uma autobiografia.",
+        "Para pontos fortes, apresente evidência. Para pontos a desenvolver, mostre ação concreta.",
+        "Em perguntas comportamentais, use STAR e termine no resultado."
+      ],
+      "vocabulary": [
+        {"term": "strength", "meaning": "ponto forte", "example": "My main strength is problem-solving."},
+        {"term": "challenge", "meaning": "desafio", "example": "The main challenge was the deadline."},
+        {"term": "deadline", "meaning": "prazo", "example": "We met the deadline."},
+        {"term": "overcame", "meaning": "superei", "example": "I overcame the issue by testing early."},
+        {"term": "fit", "meaning": "aderência/combinação", "example": "I'm a strong fit for this role."}
+      ],
+      "examples": ["My main strength is structured problem-solving.", "I faced a tight deadline and reorganized the priorities.", "This role fits my experience and long-term goals."],
+      "practice": ["Responda Tell me about yourself em 45 segundos.", "Prepare uma história STAR.", "Grave e remova repetições e fillers."],
+      "speaking": {"prompt": "Responda por que você é adequado à vaga.", "target": "I'm a strong fit for this role because I have relevant experience and a proven record of delivering results.", "tip": "Use because para conectar afirmação e evidência."},
+      "listening": {"text": "Tell me about a difficult deadline. I prioritized the critical tasks, asked for support, and delivered the project on time.", "translation": "Conte sobre um prazo difícil. Priorizei tarefas críticas, pedi apoio e entreguei o projeto no prazo.", "keywords": ["deadline", "prioritized", "on time"], "question": "Quais ações levaram à entrega no prazo?", "answer": "Priorizar tarefas críticas e pedir apoio."},
+      "music": {"title": "Brave", "artist": "Sara Bareilles", "url": "https://www.youtube.com/results?search_query=Sara+Bareilles+Brave+official", "study": "Pratique entonação confiante e selecione palavras relacionadas a coragem e comunicação."}
+    },
+    "c-05": {
+      "objective": "Escrever e-mails profissionais claros, educados e fáceis de responder.",
+      "theory": [
+        "Um bom e-mail tem assunto específico, contexto curto, pedido claro e próximo passo.",
+        "Could you...? e Would you mind...? suavizam pedidos; please sozinho não resolve uma mensagem vaga.",
+        "Use parágrafos curtos e destaque prazo com data explícita."
+      ],
+      "vocabulary": [
+        {"term": "regarding", "meaning": "a respeito de", "example": "I'm writing regarding the proposal."},
+        {"term": "Could you", "meaning": "você poderia", "example": "Could you review the file?"},
+        {"term": "by Friday", "meaning": "até sexta-feira", "example": "Please reply by Friday."},
+        {"term": "attached", "meaning": "anexo", "example": "The report is attached."},
+        {"term": "Best regards", "meaning": "atenciosamente", "example": "Best regards, Rafael"}
+      ],
+      "examples": ["I'm writing regarding our next meeting.", "Could you confirm your availability by Friday?", "Please find the updated report attached."],
+      "practice": ["Reescreva um assunto genérico de forma específica.", "Escreva um pedido com prazo.", "Revise o e-mail e corte 20% das palavras."],
+      "speaking": {"prompt": "Diga oralmente um pedido profissional antes de escrevê-lo.", "target": "Could you review the updated report and send your feedback by Friday?", "tip": "Mantenha ação, objeto e prazo na mesma frase."},
+      "listening": {"text": "Could you send me the revised proposal by Thursday afternoon? I need to share it with the client on Friday.", "translation": "Você poderia me enviar a proposta revisada até quinta à tarde? Preciso compartilhá-la com o cliente na sexta.", "keywords": ["revised proposal", "Thursday", "client"], "question": "Qual é o prazo e por que ele importa?", "answer": "Quinta à tarde, porque o envio ao cliente será na sexta."},
+      "music": {"title": "Signed, Sealed, Delivered", "artist": "Stevie Wonder", "url": "https://www.youtube.com/results?search_query=Stevie+Wonder+Signed+Sealed+Delivered+official", "study": "Use o título para revisar vocabulário de envio e entrega; não copie a letra."}
+    },
+    "c-06": {
+      "objective": "Participar de reuniões, apresentar opiniões e discordar com respeito.",
+      "theory": [
+        "Sinalize sua contribuição: I'd like to add..., From my perspective...",
+        "Discordância profissional reconhece antes de contrastar: I see your point, but...",
+        "Confirme decisões com responsáveis e prazos no encerramento."
+      ],
+      "vocabulary": [
+        {"term": "From my perspective", "meaning": "da minha perspectiva", "example": "From my perspective, option A is safer."},
+        {"term": "I see your point", "meaning": "entendo seu ponto", "example": "I see your point, but we need more data."},
+        {"term": "I'd like to add", "meaning": "gostaria de acrescentar", "example": "I'd like to add one detail."},
+        {"term": "action item", "meaning": "ação definida", "example": "The first action item is the review."},
+        {"term": "follow up", "meaning": "dar continuidade", "example": "I'll follow up tomorrow."}
+      ],
+      "examples": ["From my perspective, we should test first.", "I see your point, but the deadline is tight.", "I'll follow up with the team tomorrow."],
+      "practice": ["Apresente uma opinião e uma razão.", "Discorde de forma respeitosa.", "Resuma três action items no fim."],
+      "speaking": {"prompt": "Dê uma opinião e faça uma discordância respeitosa.", "target": "From my perspective, we should test the idea first. I see your point, but we need more data.", "tip": "Reduza a velocidade antes de but para manter o tom colaborativo."},
+      "listening": {"text": "I see your point, but launching today is risky. I'd like to run one more test and review the results tomorrow.", "translation": "Entendo seu ponto, mas lançar hoje é arriscado. Gostaria de fazer mais um teste e revisar os resultados amanhã.", "keywords": ["risky", "one more test", "tomorrow"], "question": "Por que a pessoa quer adiar o lançamento?", "answer": "Porque considera arriscado e quer executar mais um teste."},
+      "music": {"title": "We Can Work It Out", "artist": "The Beatles", "url": "https://www.youtube.com/results?search_query=The+Beatles+We+Can+Work+It+Out+official", "study": "Observe linguagem de negociação e pratique a entonação colaborativa do título."}
+    },
+    "c-07": {
+      "objective": "Apresentar dados e resultados com uma narrativa executiva simples.",
+      "theory": [
+        "Organize em mensagem principal, evidência e implicação: headline, data, so what.",
+        "Use rose, fell, remained stable e reached para tendências.",
+        "Arredonde números ao falar e compare pontos relevantes em vez de ler todos os dados."
+      ],
+      "vocabulary": [
+        {"term": "increased by", "meaning": "aumentou em", "example": "Revenue increased by 12%."},
+        {"term": "decreased to", "meaning": "diminuiu para", "example": "Churn decreased to 4%."},
+        {"term": "remained stable", "meaning": "permaneceu estável", "example": "Costs remained stable."},
+        {"term": "key takeaway", "meaning": "principal conclusão", "example": "The key takeaway is sustainable growth."},
+        {"term": "compared with", "meaning": "comparado com", "example": "Sales grew compared with last quarter."}
+      ],
+      "examples": ["Revenue increased by twelve percent.", "Customer satisfaction remained stable.", "The key takeaway is that retention improved."],
+      "practice": ["Descreva um gráfico em três frases.", "Diga o principal número sem ler a tela.", "Conclua com impacto e próxima decisão."],
+      "speaking": {"prompt": "Apresente um resultado e sua principal conclusão.", "target": "Sales increased by twelve percent this quarter. The key takeaway is that our new campaign is working.", "tip": "Faça pausa após o número para destacar a conclusão."},
+      "listening": {"text": "Revenue rose by nine percent, while operating costs remained stable. The key takeaway is improved efficiency.", "translation": "A receita subiu nove por cento, enquanto os custos operacionais ficaram estáveis. A principal conclusão é maior eficiência.", "keywords": ["nine percent", "stable", "efficiency"], "question": "O que melhorou segundo a apresentação?", "answer": "A eficiência, porque a receita cresceu e os custos ficaram estáveis."},
+      "music": {"title": "High Hopes", "artist": "Panic! At The Disco", "url": "https://www.youtube.com/results?search_query=Panic+At+The+Disco+High+Hopes+official", "study": "Separe linguagem de metas e resultados e crie duas frases de apresentação."}
+    },
+    "c-08": {
+      "objective": "Conduzir telefonemas e videochamadas mesmo quando o áudio não está perfeito.",
+      "theory": [
+        "Confirme áudio e identidade no início: Can you hear me clearly? This is Rafael speaking.",
+        "Peça repetição específica: Could you repeat the last number?",
+        "Antes de encerrar, confirme decisão e próximo passo."
+      ],
+      "vocabulary": [
+        {"term": "Can you hear me?", "meaning": "Você consegue me ouvir?", "example": "Can you hear me clearly?"},
+        {"term": "You're breaking up", "meaning": "Seu áudio está cortando", "example": "Sorry, you're breaking up."},
+        {"term": "Could you repeat", "meaning": "poderia repetir", "example": "Could you repeat the date?"},
+        {"term": "Let me confirm", "meaning": "deixe-me confirmar", "example": "Let me confirm the deadline."},
+        {"term": "I'll send a recap", "meaning": "enviarei um resumo", "example": "I'll send a recap after the call."}
+      ],
+      "examples": ["Can you hear me clearly?", "Sorry, you're breaking up.", "Let me confirm our next step."],
+      "practice": ["Treine uma abertura de chamada.", "Peça repetição de número, nome e data.", "Faça um encerramento com recap."],
+      "speaking": {"prompt": "Peça repetição e confirme o próximo passo.", "target": "Sorry, you're breaking up. Could you repeat the deadline? I'll send a recap after the call.", "tip": "Não peça para repetir tudo; diga exatamente a informação necessária."},
+      "listening": {"text": "Sorry, I didn't catch the last number. Could you repeat it? Of course. The order number is four eight six two.", "translation": "Desculpe, não entendi o último número. Pode repetir? Claro. O número do pedido é quatro oito seis dois.", "keywords": ["last number", "repeat", "four eight six two"], "question": "Qual é o número do pedido?", "answer": "4862."},
+      "music": {"title": "Call Me", "artist": "Blondie", "url": "https://www.youtube.com/results?search_query=Blondie+Call+Me+official", "study": "Use o tema para revisar expressões de telefonema e pratique chamadas curtas."}
+    },
+    "c-09": {
+      "objective": "Aplicar estratégias de listening para EF SET e TOEIC sem traduzir palavra por palavra.",
+      "theory": [
+        "Leia opções antes do áudio e preveja tema, pessoas e tipo de informação.",
+        "Na primeira escuta, capture situação e intenção; na segunda, confirme detalhes.",
+        "Distratores repetem palavras do áudio, mas mudam agente, tempo, número ou conclusão."
+      ],
+      "vocabulary": [
+        {"term": "main purpose", "meaning": "objetivo principal", "example": "What is the main purpose of the call?"},
+        {"term": "according to", "meaning": "de acordo com", "example": "According to the speaker..."},
+        {"term": "most likely", "meaning": "mais provavelmente", "example": "Where are the speakers most likely?"},
+        {"term": "suggest", "meaning": "sugerir", "example": "What does the woman suggest?"},
+        {"term": "imply", "meaning": "dar a entender", "example": "What does the man imply?"}
+      ],
+      "examples": ["What is the main purpose of the announcement?", "Where are the speakers most likely?", "What does the woman suggest doing?"],
+      "practice": ["Antes de ouvir, classifique o tipo de pergunta.", "Anote apenas substantivos, números e verbos-chave.", "Justifique por que cada distrator está errado."],
+      "speaking": {"prompt": "Explique em inglês sua estratégia de listening.", "target": "First, I read the options. Then, I listen for the main idea. Finally, I check the details.", "tip": "Use first, then e finally para organizar o processo."},
+      "listening": {"text": "Attention passengers: the eight fifteen train to Oxford is delayed by twenty minutes because of heavy rain.", "translation": "Atenção passageiros: o trem das 8:15 para Oxford está atrasado vinte minutos devido à chuva forte.", "keywords": ["eight fifteen", "Oxford", "twenty minutes"], "question": "Qual trem atrasou e por quanto tempo?", "answer": "O trem das 8:15 para Oxford, por vinte minutos."},
+      "music": {"title": "Viva La Vida", "artist": "Coldplay", "url": "https://www.youtube.com/results?search_query=Coldplay+Viva+La+Vida+official", "study": "Treine ideia principal na primeira escuta e detalhes apenas na segunda."}
+    },
+    "c-10": {
+      "objective": "Ler textos de prova com velocidade, localizar evidências e inferir significado pelo contexto.",
+      "theory": [
+        "Skimming identifica tema, propósito e organização sem ler cada linha.",
+        "Scanning busca nomes, datas, números e palavras-chave específicas.",
+        "Para inferência, combine palavra desconhecida, frase ao redor e intenção do texto."
+      ],
+      "vocabulary": [
+        {"term": "main idea", "meaning": "ideia principal", "example": "What is the main idea of the text?"},
+        {"term": "stated", "meaning": "afirmado", "example": "What is stated in the email?"},
+        {"term": "indicate", "meaning": "indicar", "example": "What does the notice indicate?"},
+        {"term": "refer to", "meaning": "referir-se a", "example": "What does they refer to?"},
+        {"term": "context", "meaning": "contexto", "example": "Infer the meaning from context."}
+      ],
+      "examples": ["The main purpose is to announce a schedule change.", "According to the email, registration closes Friday.", "In this context, issue means problem."],
+      "practice": ["Faça skimming de um e-mail em 30 segundos.", "Localize cinco dados por scanning.", "Explique uma inferência citando a frase-evidência."],
+      "speaking": {"prompt": "Explique sua estratégia de leitura em três etapas.", "target": "I skim the text for the main idea. I scan for key details. Then, I confirm my answer with evidence.", "tip": "Use verbos de ação: skim, scan e confirm."},
+      "listening": {"text": "Registration for the workshop closes this Friday. Employees should complete the online form and ask their manager for approval.", "translation": "As inscrições para o workshop terminam nesta sexta. Funcionários devem preencher o formulário online e pedir aprovação ao gestor.", "keywords": ["registration", "Friday", "approval"], "question": "Quais duas ações são necessárias?", "answer": "Preencher o formulário e pedir aprovação ao gestor."},
+      "music": {"title": "The Scientist", "artist": "Coldplay", "url": "https://www.youtube.com/results?search_query=Coldplay+The+Scientist+official", "study": "Leia apenas título e contexto antes de ouvir; depois confirme palavras-chave."}
+    }
+  }
+}
