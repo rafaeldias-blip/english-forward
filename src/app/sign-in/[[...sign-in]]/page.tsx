@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SignIn } from "@clerk/nextjs";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { isAuthConfigured } from "@/lib/access";
+import { BrandMark } from "@/components/brand-mark";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export default function SignInPage() {
     <main className="auth-shell">
       <section className="auth-copy">
         <Link href="/" className="back-link"><ArrowLeft size={16} /> Voltar</Link>
-        <div className="landing-brand"><span>E</span>English Forward</div>
+        <div className="landing-brand"><BrandMark /><span><strong>English</strong> Forward</span></div>
         <h1>Bem-vindo de volta.</h1>
         <p>Entre para continuar exatamente da aula em que você parou.</p>
         <span className="security-note"><ShieldCheck size={18} /> Sessão protegida e progresso individual</span>

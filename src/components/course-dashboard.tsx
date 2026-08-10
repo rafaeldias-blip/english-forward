@@ -35,6 +35,7 @@ import type { StoredProgress } from "@/lib/progress";
 import { ListeningPractice } from "@/components/listening-practice";
 import { SpeakingPractice } from "@/components/speaking-practice";
 import { WeeklyAssessment } from "@/components/weekly-assessment";
+import { BrandMark } from "@/components/brand-mark";
 
 type DashboardProps = {
   preview?: boolean;
@@ -101,7 +102,8 @@ function LessonMenu({
       <div className="course-tabs" aria-label="Modalidade do curso">
         {(Object.keys(courses) as CourseId[]).map((id) => (
           <button key={id} type="button" className={courseId === id ? "course-tab active" : "course-tab"} aria-pressed={courseId === id} onClick={() => onCourseChange(id)}>
-            {id === "immersion" ? "3 meses" : "8 meses"}
+            <strong>{id === "immersion" ? "Sprint" : "Mastery"}</strong>
+            <small>{id === "immersion" ? "3 meses" : "8 meses"}</small>
           </button>
         ))}
       </div>
@@ -170,6 +172,14 @@ function OverviewScreen({
         </div>
         <div className="progress-track large" role="progressbar" aria-label="Progresso geral do curso" aria-valuemin={0} aria-valuemax={100} aria-valuenow={completion}><span style={{ width: `${completion}%` }} /></div>
       </section>
+
+      <div className="pdp-ribbon" aria-label="Etapas do método PDP">
+        <span><b>01</b><strong>Presentation</strong><small>Entenda</small></span>
+        <ChevronRight aria-hidden="true" size={17} />
+        <span><b>02</b><strong>Practice</strong><small>Pratique</small></span>
+        <ChevronRight aria-hidden="true" size={17} />
+        <span><b>03</b><strong>Production</strong><small>Produza</small></span>
+      </div>
 
       <section className="resume-card" aria-labelledby="resume-title">
         <div className="resume-glow" />
@@ -387,10 +397,10 @@ export function CourseDashboard({ preview = false, userName, isAdmin = false, in
   const lessonMenu = <LessonMenu course={course} courseId={courseId} selectedLessonId={selectedLesson.id} completion={completion} completedLessons={completedLessons} onCourseChange={changeCourse} onLessonChange={chooseLesson} />;
 
   return (
-    <main className="dashboard-page">
+    <main className="dashboard-page" data-track={courseId === "immersion" ? "sprint" : "mastery"}>
       <div className="dashboard-shell">
         <aside className="app-sidebar">
-          <div className="app-brand"><span>E</span><strong>English Forward</strong></div>
+          <div className="app-brand"><BrandMark /><span><strong>English</strong><small>Forward</small></span></div>
           <nav className="app-nav" aria-label="Navegação principal">
             {navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "nav-item current" : "nav-item"} aria-current={activeSection === id ? "page" : undefined} onClick={() => setActiveSection(id)}><Icon size={18} />{label}</button>)}
           </nav>

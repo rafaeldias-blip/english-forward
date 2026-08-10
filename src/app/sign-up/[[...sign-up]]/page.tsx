@@ -2,13 +2,14 @@ import Link from "next/link";
 import { SignUp } from "@clerk/nextjs";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { isAuthConfigured } from "@/lib/access";
+import { BrandMark } from "@/components/brand-mark";
 
 export default function SignUpPage() {
   return (
     <main className="auth-shell">
       <section className="auth-copy">
         <Link className="back-link" href="/"><ArrowLeft size={16} /> Voltar</Link>
-        <div className="landing-brand"><span>E</span>English Forward</div>
+        <div className="landing-brand"><BrandMark /><span><strong>English</strong> Forward</span></div>
         <h1>Crie seu acesso.</h1>
         <p>Use exatamente o e-mail que o administrador liberou para você.</p>
         <span className="security-note"><ShieldCheck size={17} /> Conta individual · progresso privado</span>
