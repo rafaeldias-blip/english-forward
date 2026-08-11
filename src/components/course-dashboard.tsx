@@ -10,6 +10,7 @@ import {
   Check,
   ChevronRight,
   Clock3,
+  Compass,
   Download,
   ExternalLink,
   FileText,
@@ -44,7 +45,7 @@ type DashboardProps = {
   initialProgress?: Record<CourseId, StoredProgress | null>;
 };
 
-type DashboardSection = "overview" | "lessons" | "assessments" | "progress" | "library";
+type DashboardSection = "overview" | "guide" | "lessons" | "assessments" | "progress" | "library";
 type LessonTab = "theory" | "listening" | "speaking" | "music";
 
 const navItems: Array<{
@@ -53,6 +54,7 @@ const navItems: Array<{
   icon: typeof LayoutDashboard;
 }> = [
   { id: "overview", label: "Visão geral", icon: LayoutDashboard },
+  { id: "guide", label: "Como começar", icon: Compass },
   { id: "lessons", label: "Minhas aulas", icon: BookOpen },
   { id: "assessments", label: "Avaliações", icon: CalendarCheck },
   { id: "progress", label: "Meu progresso", icon: BarChart3 },
@@ -61,6 +63,7 @@ const navItems: Array<{
 
 const sectionCopy: Record<DashboardSection, { eyebrow: string; title: string; description: string }> = {
   overview: { eyebrow: "Plano ativo · Método PDP", title: "Seu próximo passo está pronto", description: "Prática curta, frequente e conectada ao inglês real." },
+  guide: { eyebrow: "Primeiros passos", title: "Como começar", description: "Um roteiro simples para estudar com consistência desde o primeiro dia." },
   lessons: { eyebrow: "Aula em andamento", title: "Estude, escute e fale", description: "Teoria objetiva seguida de produção e feedback imediato." },
   assessments: { eyebrow: "Todo sábado", title: "Avaliação semanal", description: "Confirme o que aprendeu e descubra o que revisar." },
   progress: { eyebrow: "Evolução individual", title: "Meu progresso", description: "Acompanhe aulas, módulos e consistência de estudo." },
@@ -218,6 +221,76 @@ function OverviewScreen({
         </aside>
       </div>
     </>
+  );
+}
+
+function StudyGuideScreen({
+  course,
+  onStart,
+  onOverview
+}: {
+  course: Course;
+  onStart: () => void;
+  onOverview: () => void;
+}) {
+  const isSprint = course.id === "immersion";
+
+  return (
+    <section className="screen-panel guide-screen" aria-labelledby="guide-screen-title">
+      <div className="screen-hero compact-hero guide-hero">
+        <div>
+          <p className="eyebrow">Comece com clareza</p>
+          <h2 id="guide-screen-title">Seu primeiro estudo no English Forward</h2>
+          <p>Siga esta ordem na primeira semana. A plataforma cuida da sequência; você precisa apenas estudar uma etapa de cada vez.</p>
+        </div>
+        <span className="hero-icon"><Compass size={25} /></span>
+      </div>
+
+      <div className="guide-layout">
+        <section className="guide-card guide-steps-card">
+          <div className="guide-card-heading">
+            <div><p className="eyebrow">Primeira sessão</p><h3>Faça nesta ordem</h3></div>
+            <span className={isSprint ? "track-label sprint" : "track-label mastery"}>{isSprint ? "Sprint · 3 meses" : "Mastery · 8 meses"}</span>
+          </div>
+          <ol className="getting-started-steps">
+            <li><span>1</span><div><strong>Abra “Minhas aulas”</strong><p>Comece pela aula indicada como atual. Não pule conteúdos na primeira semana.</p></div></li>
+            <li><span>2</span><div><strong>Presentation: entenda</strong><p>Leia a teoria, observe os exemplos e marque as expressões que você realmente usaria.</p></div></li>
+            <li><span>3</span><div><strong>Practice: escute e repita</strong><p>Faça as três camadas de escuta. Depois repita uma frase curta sem olhar.</p></div></li>
+            <li><span>4</span><div><strong>Production: fale</strong><p>Complete o desafio de fala. O objetivo inicial é comunicar com clareza, não buscar perfeição.</p></div></li>
+            <li><span>5</span><div><strong>Conclua e acompanhe</strong><p>Marque a aula como concluída e confira o avanço em “Meu progresso”.</p></div></li>
+          </ol>
+        </section>
+
+        <aside className="guide-card daily-routine" aria-labelledby="daily-routine-title">
+          <p className="eyebrow">Rotina recomendada</p>
+          <h3 id="daily-routine-title">35 minutos por dia</h3>
+          <div className="routine-list">
+            <span><b>05</b><div><strong>Preparar</strong><small>Revisar a aula anterior</small></div></span>
+            <span><b>15</b><div><strong>Aprender</strong><small>Teoria e exemplos</small></div></span>
+            <span><b>10</b><div><strong>Praticar</strong><small>Listening e speaking</small></div></span>
+            <span><b>05</b><div><strong>Recordar</strong><small>Falar sem consultar</small></div></span>
+          </div>
+          <div className="guide-tip"><Headphones size={20} /><p>Use fones de ouvido e estude em voz alta. O áudio só é acessado quando você inicia o desafio de fala.</p></div>
+        </aside>
+      </div>
+
+      <section className="guide-card first-week" aria-labelledby="first-week-title">
+        <div className="guide-card-heading"><div><p className="eyebrow">Primeira semana</p><h3 id="first-week-title">Crie ritmo antes de aumentar a carga</h3></div><Clock3 size={22} /></div>
+        <div className="week-plan">
+          <article><span>SEG</span><strong>Aula nova</strong><small>Teoria + exemplos</small></article>
+          <article><span>TER</span><strong>Escuta</strong><small>Três camadas</small></article>
+          <article><span>QUA</span><strong>Aula nova</strong><small>Teoria + fala</small></article>
+          <article><span>QUI</span><strong>Revisão</strong><small>Vocabulário ativo</small></article>
+          <article><span>SEX</span><strong>Produção</strong><small>Fala + música</small></article>
+          <article className="assessment-day"><span>SÁB</span><strong>Avaliação</strong><small>Teste da semana</small></article>
+        </div>
+      </section>
+
+      <div className="guide-actions">
+        <button className="primary-button" type="button" onClick={onStart}><Play size={17} fill="currentColor" /> Começar minha aula</button>
+        <button className="secondary-button" type="button" onClick={onOverview}>Ver plano de hoje</button>
+      </div>
+    </section>
   );
 }
 
@@ -420,6 +493,7 @@ export function CourseDashboard({ preview = false, userName, isAdmin = false, in
           <button className="mobile-lessons-button" type="button" onClick={() => setMobileLessonsOpen(true)}><Menu size={18} /> Abrir aulas <span>Aula {selectedLesson.number} de {course.totalLessons}</span></button>
 
           {activeSection === "overview" && <OverviewScreen course={course} lesson={selectedLesson} resource={selectedResource} currentModuleTitle={currentModule?.title} completion={completion} completedLessons={completedLessons} positionSeconds={positionSeconds} onContinue={() => openActivity("theory")} onOpenActivity={openActivity} onAssessment={() => setActiveSection("assessments")} />}
+          {activeSection === "guide" && <StudyGuideScreen course={course} onStart={() => openActivity("theory")} onOverview={() => setActiveSection("overview")} />}
           {activeSection === "lessons" && <LessonScreen lesson={selectedLesson} resource={selectedResource} tab={lessonTab} onTabChange={setLessonTab} onComplete={completeCurrentLesson} />}
           {activeSection === "assessments" && <WeeklyAssessment lessonTitle={selectedLesson.title} resource={selectedResource} />}
           {activeSection === "progress" && <ProgressScreen course={course} completion={completion} completedLessons={completedLessons} />}
