@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -24,7 +23,7 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_PATH = ROOT / "content" / "lesson-content.json"
 OUTPUT_DIR = ROOT / "output" / "pdf"
-PUBLIC_DIR = ROOT / "public" / "apostilas"
+PRIVATE_DIR = ROOT / "private" / "course-materials"
 
 NAVY = colors.HexColor("#12243F")
 BLUE = colors.HexColor("#2E67F7")
@@ -340,11 +339,11 @@ def main():
         raise ValueError(f"Content mismatch. Missing={sorted(missing)} extra={sorted(extra)}")
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
+    PRIVATE_DIR.mkdir(parents=True, exist_ok=True)
     for lesson_id in LESSON_META:
         output_path = OUTPUT_DIR / f"{lesson_id}.pdf"
         generate_pdf(lesson_id, lessons[lesson_id], output_path)
-        shutil.copy2(output_path, PUBLIC_DIR / output_path.name)
+        (PRIVATE_DIR / output_path.name).write_bytes(output_path.read_bytes())
         print(f"generated {output_path.name}")
 
 

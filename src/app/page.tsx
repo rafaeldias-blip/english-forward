@@ -10,7 +10,7 @@ export default function HomePage() {
         <p className="landing-kicker"><Sparkles size={16} /> Inglês real, acompanhado todos os dias</p>
         <h1>Seu caminho do zero à confiança profissional.</h1>
         <p className="landing-lead">
-          Duas modalidades, aulas guiadas pelo método PDP, progresso individual e avaliações todos os sábados.
+          Duas modalidades em versão beta, 22 aulas publicadas, prática guiada pelo método PDP e progresso individual.
         </p>
         <div className="landing-actions">
           <Link className="primary-link" href="/sign-in">Entrar na minha conta <ArrowRight size={17} /></Link>
@@ -19,15 +19,15 @@ export default function HomePage() {
         <div className="landing-tracks" aria-label="Modalidades do English Forward">
           <article className="landing-track sprint-track">
             <span><FastForward size={20} /></span>
-            <div><small>3 meses</small><strong>Sprint</strong><p>Fast-Track Proficiency</p></div>
+            <div><small>12 aulas publicadas</small><strong>Imersão</strong><p>Fundamentos e conversação A1–A2</p></div>
           </article>
           <article className="landing-track mastery-track">
             <span><ShieldCheck size={20} /></span>
-            <div><small>8 meses</small><strong>Mastery</strong><p>Complete Mastery Track</p></div>
+            <div><small>10 aulas publicadas</small><strong>Carreira</strong><p>Comunicação profissional e provas</p></div>
           </article>
         </div>
         <div className="landing-points">
-          <span><BookOpenCheck size={18} /> Imersão de 3 meses + carreira de 8 meses</span>
+          <span><BookOpenCheck size={18} /> Catálogo beta: 22 aulas disponíveis agora</span>
           <span><LockKeyhole size={18} /> Área privada para até cinco pessoas</span>
         </div>
       </section>

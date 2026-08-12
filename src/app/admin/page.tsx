@@ -11,7 +11,8 @@ const statusMessages: Record<string, string> = {
   removed: "Acesso removido com segurança.",
   limit: "O limite de cinco pessoas já foi atingido.",
   "invalid-email": "Digite um endereço de e-mail válido.",
-  "database-error": "Não foi possível atualizar os acessos agora. Tente novamente."
+  "database-error": "Não foi possível atualizar os acessos agora. Tente novamente.",
+  "rate-limit": "Muitas alterações em pouco tempo. Aguarde um minuto e tente novamente."
 };
 
 export default async function AdminPage({

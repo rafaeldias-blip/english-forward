@@ -2,6 +2,8 @@ import "server-only";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { findAccessMember, prepareAccessMembers } from "@/lib/access-members";
+import { isDatabaseConfigured } from "@/lib/db";
+import { syncCourseUser } from "@/lib/users";
 
 export type CourseIdentity = {
   userId: string;
@@ -10,15 +12,12 @@ export type CourseIdentity = {
   role: "admin" | "student";
 };
 
-const DEFAULT_ADMIN_EMAIL = "rafael.diased@gmail.com";
-const DEFAULT_INITIAL_STUDENT_EMAILS = ["clarafcr@gmail.com"];
-
 function normalizeEmail(value: string) {
   return value.trim().toLowerCase();
 }
 
 export function getAdminEmail() {
-  return normalizeEmail(process.env.ADMIN_EMAIL || DEFAULT_ADMIN_EMAIL);
+  return normalizeEmail(process.env.ADMIN_EMAIL || "");
 }
 
 export function getInitialStudentEmails() {
@@ -27,7 +26,7 @@ export function getInitialStudentEmails() {
     .map(normalizeEmail)
     .filter(Boolean);
 
-  return [...new Set([...DEFAULT_INITIAL_STUDENT_EMAILS, ...configured])]
+  return [...new Set(configured)]
     .filter((email) => email !== getAdminEmail())
     .slice(0, 4);
 }
@@ -70,7 +69,9 @@ async function resolveCourseIdentity() {
   const adminEmail = getAdminEmail();
   if (identity.email === adminEmail) {
     await prepareAccessMembers(adminEmail, getInitialStudentEmails());
-    return { ...identity, role: "admin" as const };
+    const admin = { ...identity, role: "admin" as const };
+    await syncCourseUser(admin);
+    return admin;
   }
 
   const member = await findAccessMember(
@@ -80,14 +81,16 @@ async function resolveCourseIdentity() {
   );
 
   if (member?.active) {
-    return { ...identity, role: "student" as const };
+    const student = { ...identity, role: "student" as const };
+    await syncCourseUser(student);
+    return student;
   }
 
   return null;
 }
 
 export async function requireCourseUser(): Promise<CourseIdentity> {
-  if (!isAuthConfigured()) {
+  if (!isAuthConfigured() || !isDatabaseConfigured() || !getAdminEmail()) {
     redirect("/access-denied?reason=configuration");
   }
 
@@ -106,8 +109,8 @@ export async function requireAdmin(): Promise<CourseIdentity> {
 }
 
 export async function authorizeApiUser() {
-  if (!isAuthConfigured()) {
-    return { ok: false as const, status: 503, error: "Autenticação ainda não configurada." };
+  if (!isAuthConfigured() || !isDatabaseConfigured() || !getAdminEmail()) {
+    return { ok: false as const, status: 503, error: "Aplicação ainda não configurada." };
   }
 
   const { userId } = await auth();

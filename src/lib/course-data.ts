@@ -21,24 +21,31 @@ export type Course = {
   title: string;
   shortTitle: string;
   description: string;
-  totalHours: number;
+  totalMinutes: number;
   totalLessons: number;
-  defaultPercent: number;
-  defaultCompletedLessons: number;
+  publicationStatus: "beta";
   modules: CourseModule[];
 };
 
+type CourseDefinition = Omit<Course, "totalMinutes" | "totalLessons" | "publicationStatus">;
+
+function defineCourse(course: CourseDefinition): Course {
+  const lessons = course.modules.flatMap((module) => module.lessons);
+  return {
+    ...course,
+    totalLessons: lessons.length,
+    totalMinutes: lessons.reduce((total, lesson) => total + lesson.durationMinutes, 0),
+    publicationStatus: "beta"
+  };
+}
+
 export const courses: Record<CourseId, Course> = {
-  immersion: {
+  immersion: defineCourse({
     id: "immersion",
-    tabLabel: "Imersão · 3 meses",
+    tabLabel: "Imersão · 12 aulas",
     title: "Imersão Inglês do Zero",
     shortTitle: "Imersão do zero",
     description: "Base A1 forte, entrada no A2 e inglês cotidiano desde o primeiro dia.",
-    totalHours: 144,
-    totalLessons: 20,
-    defaultPercent: 25,
-    defaultCompletedLessons: 5,
     modules: [
       {
         id: "immersion-foundations",
@@ -71,17 +78,13 @@ export const courses: Record<CourseId, Course> = {
         ]
       }
     ]
-  },
-  career: {
+  }),
+  career: defineCourse({
     id: "career",
-    tabLabel: "Carreira · 8 meses",
+    tabLabel: "Carreira · 10 aulas",
     title: "Inglês para Carreira e Certificações",
     shortTitle: "Inglês para carreira",
     description: "Comunicação profissional, EF SET, TOEIC e situações reais de trabalho.",
-    totalHours: 320,
-    totalLessons: 112,
-    defaultPercent: 8,
-    defaultCompletedLessons: 9,
     modules: [
       {
         id: "career-profile",
@@ -112,10 +115,37 @@ export const courses: Record<CourseId, Course> = {
         ]
       }
     ]
-  }
+  })
 };
 
 export function findLesson(course: Course, lessonId: string | undefined) {
   const lessons = course.modules.flatMap((module) => module.lessons);
-  return lessons.find((lesson) => lesson.id === lessonId) ?? lessons[0];
+  return lessons.find((lesson) => lesson.id === lessonId);
+}
+
+export function getCourseLessons(course: Course) {
+  return course.modules.flatMap((module) => module.lessons);
+}
+
+export function getFirstLesson(course: Course) {
+  const firstLesson = course.modules[0]?.lessons[0];
+  if (!firstLesson) throw new Error(`O curso ${course.id} não possui aulas publicadas.`);
+  return firstLesson;
+}
+
+export function isLessonInCourse(courseId: CourseId, lessonId: string) {
+  return Boolean(findLesson(courses[courseId], lessonId));
+}
+
+export function getCourseIdForLesson(lessonId: string): CourseId | null {
+  for (const courseId of Object.keys(courses) as CourseId[]) {
+    if (isLessonInCourse(courseId, lessonId)) return courseId;
+  }
+  return null;
+}
+
+export function formatCourseDuration(totalMinutes: number) {
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return minutes === 0 ? `${hours}h` : `${hours}h ${minutes}min`;
 }

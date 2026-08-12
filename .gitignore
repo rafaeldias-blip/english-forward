@@ -1,5 +1,6 @@
 node_modules
 .next
+next-env.d.ts
 out
 .vercel
 .env
@@ -8,3 +9,7 @@ out
 *.log
 *.tsbuildinfo
 tmp/
+artifacts/
+coverage/
+playwright-report/
+test-results/

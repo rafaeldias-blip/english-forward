@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Mic, RotateCcw, Volume2 } from "lucide-react";
 import type { LessonResource } from "@/lib/lesson-resources";
+import type { CourseId } from "@/lib/course-data";
+import { calculatePhraseMatch } from "@/lib/speaking-match";
 
 type RecognitionResultEvent = Event & {
   results: ArrayLike<{ 0: { transcript: string } }>;
@@ -21,46 +23,7 @@ type RecognitionInstance = {
 
 type RecognitionConstructor = new () => RecognitionInstance;
 
-function normalizeWords(value: string) {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9' ]/g, " ")
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
-function wordDistance(first: string[], second: string[]) {
-  const matrix = Array.from({ length: first.length + 1 }, () =>
-    Array<number>(second.length + 1).fill(0)
-  );
-
-  for (let row = 0; row <= first.length; row += 1) matrix[row][0] = row;
-  for (let column = 0; column <= second.length; column += 1) matrix[0][column] = column;
-
-  for (let row = 1; row <= first.length; row += 1) {
-    for (let column = 1; column <= second.length; column += 1) {
-      const cost = first[row - 1] === second[column - 1] ? 0 : 1;
-      matrix[row][column] = Math.min(
-        matrix[row - 1][column] + 1,
-        matrix[row][column - 1] + 1,
-        matrix[row - 1][column - 1] + cost
-      );
-    }
-  }
-
-  return matrix[first.length][second.length];
-}
-
-function calculateScore(spoken: string, target: string) {
-  const spokenWords = normalizeWords(spoken);
-  const targetWords = normalizeWords(target);
-  const longest = Math.max(spokenWords.length, targetWords.length, 1);
-  return Math.max(0, Math.round((1 - wordDistance(spokenWords, targetWords) / longest) * 100));
-}
-
-export function SpeakingPractice({ speaking }: { speaking: LessonResource["speaking"] }) {
+export function SpeakingPractice({ courseId, lessonId, speaking }: { courseId: CourseId; lessonId: string; speaking: LessonResource["speaking"] }) {
   const [transcript, setTranscript] = useState("");
   const [score, setScore] = useState<number | null>(null);
   const [isListening, setIsListening] = useState(false);
@@ -69,22 +32,36 @@ export function SpeakingPractice({ speaking }: { speaking: LessonResource["speak
 
   useEffect(() => () => recognitionRef.current?.stop(), []);
 
-  function validate(value = transcript) {
+  async function compare(value = transcript) {
     if (!value.trim()) {
       setScore(null);
-      setMessage("Fale ou digite a frase antes de validar.");
+      setMessage("Fale ou digite a frase antes de comparar.");
       return;
     }
 
-    const nextScore = calculateScore(value, speaking.target);
+    const nextScore = calculatePhraseMatch(value, speaking.target);
     setScore(nextScore);
-    setMessage(
+    const feedback =
       nextScore >= 85
         ? "Excelente! A frase ficou muito próxima do modelo."
         : nextScore >= 65
           ? "Bom caminho. Repita prestando atenção à ordem das palavras."
-          : "Vamos por partes: ouça o modelo, repita em blocos e tente novamente."
-    );
+          : "Vamos por partes: ouça o modelo, repita em blocos e tente novamente.";
+    setMessage(`${feedback} Salvando a tentativa...`);
+
+    try {
+      const response = await fetch("/api/speaking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courseId, lessonId, recognizedText: value })
+      });
+      const result = await response.json() as { phraseMatchPercent?: number; error?: string };
+      if (!response.ok || typeof result.phraseMatchPercent !== "number") throw new Error(result.error || "save_failed");
+      setScore(result.phraseMatchPercent);
+      setMessage(`${feedback} Tentativa salva no seu histórico.`);
+    } catch {
+      setMessage(`${feedback} O resultado local não pôde ser salvo agora.`);
+    }
   }
 
   function playModel() {
@@ -115,7 +92,7 @@ export function SpeakingPractice({ speaking }: { speaking: LessonResource["speak
     recognition.onresult = (event) => {
       const spoken = event.results[0][0].transcript;
       setTranscript(spoken);
-      validate(spoken);
+      void compare(spoken);
     };
     recognition.onerror = () => {
       setMessage("Não consegui captar sua voz. Confira o microfone e tente novamente.");
@@ -148,7 +125,7 @@ export function SpeakingPractice({ speaking }: { speaking: LessonResource["speak
         <span className="practice-icon"><Mic size={20} /></span>
         <div>
           <p className="eyebrow">Produção guiada</p>
-          <h3 id="speaking-practice-title">Desafio de fala</h3>
+          <h3 id="speaking-practice-title">Correspondência com a frase-modelo</h3>
         </div>
       </div>
 
@@ -175,8 +152,8 @@ export function SpeakingPractice({ speaking }: { speaking: LessonResource["speak
           lang="en"
         />
       </label>
-      <button className="validate-button" type="button" onClick={() => validate()}>
-        <CheckCircle2 size={17} /> Validar pronúncia
+      <button className="validate-button" type="button" onClick={() => void compare()}>
+        <CheckCircle2 size={17} /> Comparar com a frase
       </button>
 
       <div className={`speech-result${score !== null ? " has-score" : ""}`} aria-live="polite">
@@ -184,7 +161,7 @@ export function SpeakingPractice({ speaking }: { speaking: LessonResource["speak
         <span>{message}</span>
       </div>
       <p className="practice-tip"><strong>Dica:</strong> {speaking.tip}</p>
-      <p className="privacy-copy">A validação acontece no navegador. O aplicativo não armazena sua gravação.</p>
+      <p className="privacy-copy">A comparação mede palavras reconhecidas, não fonemas, entonação ou pronúncia. O áudio não é armazenado; a transcrição e a pontuação ficam no seu histórico.</p>
     </section>
   );
 }
