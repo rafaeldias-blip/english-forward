@@ -4,6 +4,9 @@ import { isAuthConfigured } from "@/lib/access";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
+import "../styles/dashboard.css";
+import "../styles/pages.css";
+import "../styles/brand.css";
 
 export const metadata: Metadata = {
   title: "English Forward",
