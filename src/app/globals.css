@@ -18,11 +18,11 @@
 
 * { box-sizing: border-box; }
 
-html { max-width: 100%; overflow-x: hidden; background: var(--page); }
+html { max-width: 100%; overflow-x: clip; background: var(--page); }
 
 body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   margin: 0;
   color: var(--ink);
   background:
