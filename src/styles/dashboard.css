@@ -11,7 +11,7 @@
   border: 1px solid var(--line);
   border-radius: 22px;
   box-shadow: var(--shadow);
-  animation: shell-in 500ms cubic-bezier(.2,.75,.25,1) both;
+  animation: shell-in 500ms cubic-bezier(.2,.75,.25,1);
 }
 
 .app-sidebar {
