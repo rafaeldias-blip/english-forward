@@ -1,6 +1,6 @@
 # English Forward
 
-Plataforma beta de estudos de inglês construída com Next.js 16, Clerk e Postgres/Neon.
+Plataforma beta de estudos de inglês construída com Next.js 16, Supabase Auth e Postgres/Neon.
 
 ## Escopo publicado
 
@@ -16,7 +16,7 @@ As antigas promessas de 20/112 aulas, 144/320 horas e avaliações semanais comp
 
 - Node.js 24+
 - pnpm 11.9+
-- Projeto Clerk
+- Projeto Supabase conectado à Vercel
 - Banco Postgres compatível com Neon
 
 ## Instalação
@@ -32,10 +32,9 @@ O servidor não cria ou altera tabelas durante requisições. Um deploy com cód
 
 | Variável | Obrigatória | Uso |
 | --- | --- | --- |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | sim | frontend do Clerk |
-| `CLERK_SECRET_KEY` | sim | autenticação no servidor |
-| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | sim | rota de entrada, normalmente `/sign-in` |
-| `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | sim | rota de cadastro, normalmente `/sign-up` |
+| `AUTH_SUPABASE_URL` | sim | endereço do projeto Supabase Auth |
+| `NEXT_PUBLIC_AUTH_SUPABASE_ANON_KEY` | sim* | chave pública legada criada pela integração |
+| `AUTH_SUPABASE_PUBLISHABLE_KEY` | sim* | chave publicável atual; uma das duas chaves públicas é suficiente |
 | `ADMIN_EMAIL` | sim | único administrador autorizado |
 | `INITIAL_ALLOWED_EMAILS` | não | até quatro alunos iniciais, separados por vírgula |
 | `DATABASE_URL` | sim | conexão Postgres/Neon |
@@ -51,7 +50,7 @@ Nunca coloque e-mails reais ou chaves no repositório. Configure-os por ambiente
 - `pnpm test:e2e`: Playwright e axe.
 - `pnpm check`: lint, tipos, unitários e build.
 
-Os testes autenticados de Playwright usam estados Clerk externos:
+Os testes autenticados de Playwright usam estados de sessão Supabase externos:
 
 - `E2E_STUDENT_STORAGE`: arquivo `storageState` de um aluno.
 - `E2E_ADMIN_STORAGE`: arquivo `storageState` do administrador.

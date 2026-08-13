@@ -162,6 +162,8 @@
 .profile-area { display: flex; align-items: center; gap: 10px; }
 .admin-access-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; color: var(--blue); background: #e7edff; border-radius: 9px; font-size: .82rem; font-weight: 750; text-decoration: none; transition: transform 180ms ease, background 180ms ease; }
 .admin-access-link:hover { background: #dbe5ff; transform: translateY(-1px); }
+.sign-out-button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font: inherit; font-size: .82rem; font-weight: 750; transition: color 180ms ease, background 180ms ease, transform 180ms ease; }
+.sign-out-button:hover { color: var(--ink); background: var(--surface-soft); transform: translateY(-1px); }
 .preview-badge { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; color: var(--green); background: #e8f7f1; border-radius: 99px; font-size: .82rem; }
 .mobile-lessons-button { display: none; }
 

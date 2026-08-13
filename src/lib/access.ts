@@ -1,8 +1,9 @@
 import "server-only";
-import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { findAccessMember, prepareAccessMembers } from "@/lib/access-members";
 import { isDatabaseConfigured } from "@/lib/db";
+import { isSupabaseAuthConfigured } from "@/lib/supabase/config";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { syncCourseUser } from "@/lib/users";
 
 export type CourseIdentity = {
@@ -11,6 +12,8 @@ export type CourseIdentity = {
   firstName: string;
   role: "admin" | "student";
 };
+
+type AuthenticatedIdentity = Omit<CourseIdentity, "role">;
 
 function normalizeEmail(value: string) {
   return value.trim().toLowerCase();
@@ -32,46 +35,37 @@ export function getInitialStudentEmails() {
 }
 
 export function isAuthConfigured() {
-  return Boolean(
-    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY &&
-      process.env.CLERK_SECRET_KEY
-  );
+  return isSupabaseAuthConfigured();
 }
 
-async function getAuthenticatedIdentity() {
+function getFirstName(metadata: Record<string, unknown>) {
+  const candidate = metadata.first_name ?? metadata.full_name ?? metadata.name;
+  if (typeof candidate !== "string" || !candidate.trim()) return "Aluno";
+  return candidate.trim().split(/\s+/)[0] || "Aluno";
+}
+
+async function getAuthenticatedIdentity(): Promise<AuthenticatedIdentity | null> {
   if (!isAuthConfigured()) return null;
 
-  const { userId } = await auth();
-  if (!userId) return null;
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.getUser();
+  const user = data.user;
 
-  const user = await currentUser();
-  if (!user) return null;
-
-  const primaryEmailRecord = user.emailAddresses.find(
-    (item) => item.id === user.primaryEmailAddressId
-  ) ?? user.emailAddresses[0];
-
-  if (!primaryEmailRecord || primaryEmailRecord.verification?.status !== "verified") {
-    return null;
-  }
+  if (error || !user?.id || !user.email || !user.email_confirmed_at) return null;
 
   return {
-    userId,
-    email: normalizeEmail(primaryEmailRecord.emailAddress),
-    firstName: user.firstName || "Aluno"
+    userId: user.id,
+    email: normalizeEmail(user.email),
+    firstName: getFirstName(user.user_metadata)
   };
 }
 
-async function resolveCourseIdentity() {
-  const identity = await getAuthenticatedIdentity();
-  if (!identity) return null;
-
+async function resolveCourseIdentity(identity: AuthenticatedIdentity) {
   const adminEmail = getAdminEmail();
   if (identity.email === adminEmail) {
     await prepareAccessMembers(adminEmail, getInitialStudentEmails());
-    const admin = { ...identity, role: "admin" as const };
-    await syncCourseUser(admin);
-    return admin;
+    const canonicalUserId = await syncCourseUser({ ...identity, role: "admin" });
+    return { ...identity, userId: canonicalUserId, role: "admin" as const };
   }
 
   const member = await findAccessMember(
@@ -80,13 +74,10 @@ async function resolveCourseIdentity() {
     getInitialStudentEmails()
   );
 
-  if (member?.active) {
-    const student = { ...identity, role: "student" as const };
-    await syncCourseUser(student);
-    return student;
-  }
+  if (!member?.active) return null;
 
-  return null;
+  const canonicalUserId = await syncCourseUser({ ...identity, role: "student" });
+  return { ...identity, userId: canonicalUserId, role: "student" as const };
 }
 
 export async function requireCourseUser(): Promise<CourseIdentity> {
@@ -94,10 +85,10 @@ export async function requireCourseUser(): Promise<CourseIdentity> {
     redirect("/access-denied?reason=configuration");
   }
 
-  const { userId } = await auth();
-  if (!userId) redirect("/sign-in");
+  const authenticatedIdentity = await getAuthenticatedIdentity();
+  if (!authenticatedIdentity) redirect("/sign-in");
 
-  const identity = await resolveCourseIdentity();
+  const identity = await resolveCourseIdentity(authenticatedIdentity);
   if (!identity) redirect("/access-denied?reason=permission");
   return identity;
 }
@@ -113,12 +104,12 @@ export async function authorizeApiUser() {
     return { ok: false as const, status: 503, error: "Aplicação ainda não configurada." };
   }
 
-  const { userId } = await auth();
-  if (!userId) {
+  const authenticatedIdentity = await getAuthenticatedIdentity();
+  if (!authenticatedIdentity) {
     return { ok: false as const, status: 401, error: "Não autenticado." };
   }
 
-  const identity = await resolveCourseIdentity();
+  const identity = await resolveCourseIdentity(authenticatedIdentity);
   if (!identity) {
     return { ok: false as const, status: 403, error: "Acesso não autorizado." };
   }

@@ -1,13 +1,34 @@
 import Link from "next/link";
-import { SignIn } from "@clerk/nextjs";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
-import { isAuthConfigured } from "@/lib/access";
+import { ArrowLeft, LogIn, ShieldCheck } from "lucide-react";
+import { signInAction } from "@/app/auth/actions";
 import { BrandMark } from "@/components/brand-mark";
+import { isAuthConfigured } from "@/lib/access";
+import { getSafeRedirect } from "@/lib/safe-redirect";
 
 export const dynamic = "force-dynamic";
 
-export default function SignInPage() {
-  const configured = isAuthConfigured();
+const errorMessages: Record<string, string> = {
+  confirmation: "Esse link expirou ou já foi usado. Solicite um novo cadastro ou recuperação.",
+  configuration: "O login ainda está sendo configurado. Tente novamente em alguns minutos.",
+  credentials: "E-mail ou senha incorretos.",
+  required: "Preencha seu e-mail e sua senha.",
+  "reset-session": "O link de recuperação expirou. Solicite um novo link."
+};
+
+const statusMessages: Record<string, string> = {
+  "check-email": "Enviamos um link de confirmação para seu e-mail. Abra-o para ativar a conta.",
+  "signed-out": "Você saiu da sua conta com segurança."
+};
+
+type SignInPageProps = {
+  searchParams: Promise<{ error?: string; status?: string; next?: string }>;
+};
+
+export default async function SignInPage({ searchParams }: SignInPageProps) {
+  const query = await searchParams;
+  const next = getSafeRedirect(query.next);
+  const feedback = (query.error && errorMessages[query.error]) ||
+    (query.status && statusMessages[query.status]);
 
   return (
     <main className="auth-shell">
@@ -19,8 +40,23 @@ export default function SignInPage() {
         <span className="security-note"><ShieldCheck size={18} /> Sessão protegida e progresso individual</span>
       </section>
       <section className="auth-panel">
-        {configured ? (
-          <SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" forceRedirectUrl="/dashboard" />
+        {isAuthConfigured() ? (
+          <div className="auth-card">
+            <div className="auth-card-heading">
+              <span><LogIn size={20} /></span>
+              <div><p className="eyebrow">Área do aluno</p><h2>Entrar</h2></div>
+            </div>
+            {feedback && <p className={query.error ? "auth-feedback error" : "auth-feedback"} role="status">{feedback}</p>}
+            <form className="auth-form" action={signInAction}>
+              <input type="hidden" name="next" value={next} />
+              <label htmlFor="sign-in-email">E-mail</label>
+              <input id="sign-in-email" name="email" type="email" autoComplete="email" required />
+              <div className="auth-label-row"><label htmlFor="sign-in-password">Senha</label><Link href="/forgot-password">Esqueci minha senha</Link></div>
+              <input id="sign-in-password" name="password" type="password" autoComplete="current-password" required />
+              <button className="primary-button" type="submit">Entrar na minha conta</button>
+            </form>
+            <p className="auth-switch">Ainda não tem senha? <Link href="/sign-up">Criar meu acesso</Link></p>
+          </div>
         ) : (
           <div className="configuration-card">
             <strong>Login pronto para configuração</strong>

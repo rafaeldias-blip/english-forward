@@ -4,7 +4,7 @@
 
 1. Crie backup ou branch da Neon.
 2. Aplique as migrations pendentes em ordem.
-3. Confirme as chaves Clerk de produção e os domínios autorizados.
+3. Confirme as chaves Supabase Auth e os endereços de retorno autorizados.
 4. Execute `pnpm check`.
 5. Publique e confirme `/api/health` com status 200.
 
@@ -44,6 +44,6 @@ Uma rotina agendada externa deve apagar `rate_limit_counters` expirados e dados 
 
 1. Restrinja o acesso ou reverta o deploy.
 2. Preserve logs e auditoria.
-3. Revogue chaves afetadas no Clerk, Neon e Vercel.
+3. Revogue chaves afetadas no Supabase, Neon e Vercel.
 4. Restaure a partir do ponto conhecido, se necessário.
 5. Documente impacto, causa, correção e prevenção.
