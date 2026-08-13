@@ -34,6 +34,13 @@
 .auth-switch { margin: 18px 0 0; color: var(--muted); font-size: .88rem; text-align: center; }
 .auth-feedback { padding: 11px 12px; margin: 0 0 17px; color: #086847; background: #e8f7f1; border: 1px solid #bce9d8; border-radius: 10px; font-size: .88rem; line-height: 1.45; }
 .auth-feedback.error { color: #963418; background: #fff1e8; border-color: #ffd2b4; }
+.social-auth-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px 14px; color: var(--ink); background: #fff; border: 1px solid #c8d4e5; border-radius: 10px; font: inherit; font-weight: 750; cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.social-auth-button:hover { border-color: var(--blue); box-shadow: 0 6px 18px rgba(19,38,69,.08); transform: translateY(-1px); }
+.social-auth-button:focus-visible { outline: 3px solid rgba(46,103,247,.18); outline-offset: 2px; }
+.google-mark { display: grid; place-items: center; width: 22px; height: 22px; color: #4285f4; font-family: Arial, sans-serif; font-size: 1.05rem; font-weight: 800; }
+.auth-divider { display: flex; align-items: center; gap: 10px; margin: 17px 0; color: var(--muted); font-size: .76rem; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.auth-divider span { white-space: nowrap; }
 .configuration-card { width: min(430px,100%); padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-soft); }
 .configuration-card strong { display: block; margin-bottom: 8px; font-size: 1.15rem; }
 .configuration-card p { margin: 0 0 18px; color: var(--muted); line-height: 1.55; }

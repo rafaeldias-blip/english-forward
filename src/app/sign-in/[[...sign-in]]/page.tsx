@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, LogIn, ShieldCheck } from "lucide-react";
-import { signInAction } from "@/app/auth/actions";
+import { signInAction, signInWithGoogleAction } from "@/app/auth/actions";
 import { BrandMark } from "@/components/brand-mark";
 import { isAuthConfigured } from "@/lib/access";
 import { getSafeRedirect } from "@/lib/safe-redirect";
@@ -11,6 +11,7 @@ const errorMessages: Record<string, string> = {
   confirmation: "Esse link expirou ou já foi usado. Solicite um novo cadastro ou recuperação.",
   configuration: "O login ainda está sendo configurado. Tente novamente em alguns minutos.",
   credentials: "E-mail ou senha incorretos.",
+  oauth: "Não foi possível entrar com o Google. Tente novamente.",
   required: "Preencha seu e-mail e sua senha.",
   "reset-session": "O link de recuperação expirou. Solicite um novo link."
 };
@@ -47,6 +48,14 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
               <div><p className="eyebrow">Área do aluno</p><h2>Entrar</h2></div>
             </div>
             {feedback && <p className={query.error ? "auth-feedback error" : "auth-feedback"} role="status">{feedback}</p>}
+            <form action={signInWithGoogleAction}>
+              <input type="hidden" name="next" value={next} />
+              <button className="social-auth-button" type="submit">
+                <span className="google-mark" aria-hidden="true">G</span>
+                Continuar com Google
+              </button>
+            </form>
+            <div className="auth-divider"><span>ou entre com e-mail</span></div>
             <form className="auth-form" action={signInAction}>
               <input type="hidden" name="next" value={next} />
               <label htmlFor="sign-in-email">E-mail</label>
