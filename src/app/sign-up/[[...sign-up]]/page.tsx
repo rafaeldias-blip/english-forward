@@ -1,10 +1,26 @@
 import Link from "next/link";
-import { SignUp } from "@clerk/nextjs";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
-import { isAuthConfigured } from "@/lib/access";
+import { ArrowLeft, ShieldCheck, UserPlus } from "lucide-react";
+import { signUpAction } from "@/app/auth/actions";
 import { BrandMark } from "@/components/brand-mark";
+import { isAuthConfigured } from "@/lib/access";
 
-export default function SignUpPage() {
+export const dynamic = "force-dynamic";
+
+const errorMessages: Record<string, string> = {
+  configuration: "O cadastro ainda está sendo configurado. Tente novamente em alguns minutos.",
+  "email-rate": "Muitos e-mails foram solicitados. Aguarde alguns minutos e tente novamente.",
+  "password-length": "A senha precisa ter entre 8 e 128 caracteres.",
+  "password-match": "As duas senhas precisam ser iguais.",
+  permission: "Esse e-mail ainda não foi liberado pelo administrador.",
+  required: "Preencha todos os campos.",
+  signup: "Não foi possível criar a conta agora. Confira os dados e tente novamente."
+};
+
+type SignUpPageProps = { searchParams: Promise<{ error?: string }> };
+
+export default async function SignUpPage({ searchParams }: SignUpPageProps) {
+  const { error } = await searchParams;
+
   return (
     <main className="auth-shell">
       <section className="auth-copy">
@@ -16,7 +32,26 @@ export default function SignUpPage() {
       </section>
       <section className="auth-panel">
         {isAuthConfigured() ? (
-          <SignUp routing="path" path="/sign-up" signInUrl="/sign-in" forceRedirectUrl="/dashboard" />
+          <div className="auth-card">
+            <div className="auth-card-heading">
+              <span><UserPlus size={20} /></span>
+              <div><p className="eyebrow">Primeiro acesso</p><h2>Criar conta</h2></div>
+            </div>
+            {error && <p className="auth-feedback error" role="status">{errorMessages[error] || errorMessages.signup}</p>}
+            <form className="auth-form" action={signUpAction}>
+              <label htmlFor="sign-up-name">Primeiro nome</label>
+              <input id="sign-up-name" name="firstName" autoComplete="given-name" required />
+              <label htmlFor="sign-up-email">E-mail liberado</label>
+              <input id="sign-up-email" name="email" type="email" autoComplete="email" required />
+              <label htmlFor="sign-up-password">Senha</label>
+              <input id="sign-up-password" name="password" type="password" minLength={8} maxLength={128} autoComplete="new-password" required />
+              <label htmlFor="sign-up-confirm-password">Confirmar senha</label>
+              <input id="sign-up-confirm-password" name="confirmPassword" type="password" minLength={8} maxLength={128} autoComplete="new-password" required />
+              <small>Use entre 8 e 128 caracteres.</small>
+              <button className="primary-button" type="submit">Criar meu acesso</button>
+            </form>
+            <p className="auth-switch">Já tem uma conta? <Link href="/sign-in">Entrar</Link></p>
+          </div>
         ) : (
           <div className="configuration-card">
             <strong>Cadastro em configuração</strong>

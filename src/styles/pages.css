@@ -19,6 +19,21 @@
 .preview-summary > .back-link { color: var(--teal-dark); font-weight: 750; }
 .security-note { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; color: #dce6f4; }
 .auth-panel { display: grid; place-items: center; padding: 28px; background: var(--page); }
+.auth-card { width: min(440px,100%); padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-soft); }
+.auth-card-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.auth-card-heading > span { display: grid; place-items: center; width: 43px; height: 43px; color: #fff; background: var(--blue); border-radius: 12px; }
+.auth-card-heading h2 { margin: 0; font-size: 1.45rem; }
+.auth-form { display: grid; gap: 8px; }
+.auth-form label { font-size: .84rem; font-weight: 750; }
+.auth-form input { width: 100%; padding: 12px 13px; color: var(--ink); background: #fff; border: 1px solid #c8d4e5; border-radius: 10px; outline: 0; font: inherit; }
+.auth-form input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(46,103,247,.12); }
+.auth-form small { margin: -2px 0 5px; color: var(--muted); }
+.auth-form .primary-button { width: 100%; margin-top: 9px; }
+.auth-label-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.auth-label-row a, .auth-switch a { color: var(--blue); font-size: .82rem; font-weight: 750; text-decoration: none; }
+.auth-switch { margin: 18px 0 0; color: var(--muted); font-size: .88rem; text-align: center; }
+.auth-feedback { padding: 11px 12px; margin: 0 0 17px; color: #086847; background: #e8f7f1; border: 1px solid #bce9d8; border-radius: 10px; font-size: .88rem; line-height: 1.45; }
+.auth-feedback.error { color: #963418; background: #fff1e8; border-color: #ffd2b4; }
 .configuration-card { width: min(430px,100%); padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-soft); }
 .configuration-card strong { display: block; margin-bottom: 8px; font-size: 1.15rem; }
 .configuration-card p { margin: 0 0 18px; color: var(--muted); line-height: 1.55; }
@@ -118,6 +133,8 @@
   .dashboard-header h1 { font-size: 1.55rem; }
   .preview-badge { width: 35px; height: 35px; padding: 0; justify-content: center; overflow: hidden; color: var(--green); }
   .admin-access-link { width: 35px; height: 35px; padding: 0; justify-content: center; overflow: hidden; }
+  .sign-out-button { width: 35px; height: 35px; padding: 0; justify-content: center; }
+  .sign-out-button span { display: none; }
   .preview-badge svg { flex: 0 0 auto; }
   .overall-progress, .content-panel { padding: 14px; }
   .overall-progress-top, .panel-heading { align-items: flex-start; flex-wrap: wrap; }

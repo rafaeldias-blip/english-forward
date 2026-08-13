@@ -4,7 +4,7 @@ const studentStorage = process.env.E2E_STUDENT_STORAGE;
 const adminStorage = process.env.E2E_ADMIN_STORAGE;
 
 test.describe("aluno autenticado", () => {
-  test.skip(!studentStorage, "Defina E2E_STUDENT_STORAGE com o estado autenticado do Clerk.");
+  test.skip(!studentStorage, "Defina E2E_STUDENT_STORAGE com o estado autenticado do Supabase.");
   test.use({ storageState: studentStorage });
 
   test("não abre a área administrativa", async ({ page }) => {
@@ -35,7 +35,7 @@ test.describe("aluno autenticado", () => {
 });
 
 test.describe("administrador autenticado", () => {
-  test.skip(!adminStorage, "Defina E2E_ADMIN_STORAGE com o estado autenticado do Clerk.");
+  test.skip(!adminStorage, "Defina E2E_ADMIN_STORAGE com o estado autenticado do Supabase.");
   test.use({ storageState: adminStorage });
 
   test("abre a gestão de acessos", async ({ page }) => {

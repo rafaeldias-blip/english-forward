@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import {
   BarChart3, BookOpen, CalendarCheck, Compass, LayoutDashboard, Library,
-  Menu, ShieldCheck, Sparkles, Users
+  LogOut, Menu, ShieldCheck, Sparkles, Users
 } from "lucide-react";
+import { signOutAction } from "@/app/auth/actions";
 import { BrandMark } from "@/components/brand-mark";
 import { LessonQuiz } from "@/components/lesson-quiz";
 import { LessonMenu } from "@/components/dashboard/lesson-menu";
@@ -200,7 +200,7 @@ export function CourseDashboard({ userName, greeting, isAdmin = false, initialPr
         {mobileLessonsOpen && <MobileLessonDialog onClose={closeMobileLessons} returnFocusRef={mobileLessonsButtonRef}><LessonMenu {...menuProps} onClose={closeMobileLessons} /></MobileLessonDialog>}
 
         <section className="dashboard-content">
-          <header className="dashboard-header"><div><p className="eyebrow">{currentSectionCopy.eyebrow}</p><h1>{activeSection === "overview" ? `${greeting}, ${userName}` : currentSectionCopy.title}</h1><p>{activeSection === "overview" ? currentSectionCopy.title : currentSectionCopy.description}</p></div><div className="profile-area">{isAdmin && <Link className="admin-access-link" href="/admin"><Users size={16} /> Gerenciar acessos</Link>}<UserButton /></div></header>
+          <header className="dashboard-header"><div><p className="eyebrow">{currentSectionCopy.eyebrow}</p><h1>{activeSection === "overview" ? `${greeting}, ${userName}` : currentSectionCopy.title}</h1><p>{activeSection === "overview" ? currentSectionCopy.title : currentSectionCopy.description}</p></div><div className="profile-area">{isAdmin && <Link className="admin-access-link" href="/admin"><Users size={16} /> Gerenciar acessos</Link>}<form action={signOutAction}><button className="sign-out-button" type="submit" aria-label="Sair da conta"><LogOut size={17} /><span>Sair</span></button></form></div></header>
           <nav className="mobile-section-nav" aria-label="Telas do curso">{navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "active" : ""} onClick={() => setActiveSection(id)}><Icon size={17} /><span>{label}</span></button>)}</nav>
           <button ref={mobileLessonsButtonRef} className="mobile-lessons-button" type="button" aria-haspopup="dialog" aria-expanded={mobileLessonsOpen} onClick={() => setMobileLessonsOpen(true)}><Menu size={18} /> Abrir aulas <span>Aula {selectedLesson.number} de {course.totalLessons}</span></button>
 
