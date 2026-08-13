@@ -161,7 +161,6 @@ export function SpeakingPractice({ courseId, lessonId, speaking }: { courseId: C
         <span>{message}</span>
       </div>
       <p className="practice-tip"><strong>Dica:</strong> {speaking.tip}</p>
-      <p className="privacy-copy">A comparação mede palavras reconhecidas, não fonemas, entonação ou pronúncia. O áudio não é armazenado; a transcrição e a pontuação ficam no seu histórico.</p>
     </section>
   );
 }
