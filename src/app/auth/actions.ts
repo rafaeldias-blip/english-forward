@@ -1,5 +1,6 @@
 "use server";
 
+import { createClient } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { findAccessMember } from "@/lib/access-members";
@@ -7,7 +8,7 @@ import { getAdminEmail, getInitialStudentEmails } from "@/lib/access";
 import { getAuthOrigin } from "@/lib/auth-origin";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getSafeRedirect } from "@/lib/safe-redirect";
-import { isSupabaseAuthConfigured } from "@/lib/supabase/config";
+import { getSupabaseAuthConfig, isSupabaseAuthConfigured } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const emailSchema = z.string().trim().toLowerCase().email().max(254);
@@ -53,6 +54,31 @@ export async function signInAction(formData: FormData) {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) redirect(withQuery("/sign-in", { error: "credentials", next }));
   redirect(next);
+}
+
+export async function signInWithGoogleAction(formData: FormData) {
+  const next = getSafeRedirect(formData.get("next"));
+  if (!isSupabaseAuthConfigured()) {
+    redirect(withQuery("/sign-in", { error: "configuration", next }));
+  }
+
+  const origin = await getAuthOrigin();
+  const callbackUrl = new URL("/auth/callback", origin);
+  callbackUrl.searchParams.set("next", next);
+
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: callbackUrl.toString(),
+      queryParams: { prompt: "select_account" }
+    }
+  });
+
+  if (error || !data.url) {
+    redirect(withQuery("/sign-in", { error: "oauth", next }));
+  }
+  redirect(data.url);
 }
 
 export async function signUpAction(formData: FormData) {
@@ -104,9 +130,21 @@ export async function requestPasswordResetAction(formData: FormData) {
     (await isAllowedEmail(email))
   ) {
     const origin = await getAuthOrigin();
-    const supabase = await createSupabaseServerClient();
+    const { url, publishableKey } = getSupabaseAuthConfig();
+    // Recovery links are frequently opened in a different browser than the one
+    // that requested them. The implicit recovery grant carries its one-time
+    // session in the URL fragment and therefore does not depend on a PKCE
+    // verifier cookie from the original browser.
+    const supabase = createClient(url, publishableKey, {
+      auth: {
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+        flowType: "implicit",
+        persistSession: false
+      }
+    });
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${origin}/auth/callback?next=/reset-password`
+      redirectTo: `${origin}/auth/recovery`
     });
     if (error?.code === "over_email_send_rate_limit") {
       redirect("/forgot-password?error=email-rate");

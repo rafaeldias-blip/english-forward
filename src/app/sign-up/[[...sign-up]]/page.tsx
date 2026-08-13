@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, UserPlus } from "lucide-react";
-import { signUpAction } from "@/app/auth/actions";
+import { signInWithGoogleAction, signUpAction } from "@/app/auth/actions";
 import { BrandMark } from "@/components/brand-mark";
 import { isAuthConfigured } from "@/lib/access";
 
@@ -38,6 +38,14 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
               <div><p className="eyebrow">Primeiro acesso</p><h2>Criar conta</h2></div>
             </div>
             {error && <p className="auth-feedback error" role="status">{errorMessages[error] || errorMessages.signup}</p>}
+            <form action={signInWithGoogleAction}>
+              <input type="hidden" name="next" value="/dashboard" />
+              <button className="social-auth-button" type="submit">
+                <span className="google-mark" aria-hidden="true">G</span>
+                Criar acesso com Google
+              </button>
+            </form>
+            <div className="auth-divider"><span>ou crie uma senha</span></div>
             <form className="auth-form" action={signUpAction}>
               <label htmlFor="sign-up-name">Primeiro nome</label>
               <input id="sign-up-name" name="firstName" autoComplete="given-name" required />
