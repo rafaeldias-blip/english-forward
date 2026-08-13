@@ -3,8 +3,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { findAccessMember } from "@/lib/access-members";
-import { getAdminEmail, getInitialStudentEmails } from "@/lib/access";
+import { getAdminEmail } from "@/lib/access";
 import { getAuthOrigin } from "@/lib/auth-origin";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getSafeRedirect } from "@/lib/safe-redirect";
@@ -27,15 +26,6 @@ function getPassword(value: FormDataEntryValue | null) {
 function withQuery(path: string, values: Record<string, string>) {
   const query = new URLSearchParams(values);
   return `${path}?${query.toString()}`;
-}
-
-async function isAllowedEmail(email: string) {
-  if (!isDatabaseConfigured()) return false;
-  const adminEmail = getAdminEmail();
-  if (!adminEmail) return false;
-  if (email === adminEmail) return true;
-  const member = await findAccessMember(email, adminEmail, getInitialStudentEmails());
-  return Boolean(member?.active);
 }
 
 export async function signInAction(formData: FormData) {
@@ -97,9 +87,6 @@ export async function signUpAction(formData: FormData) {
     redirect("/sign-up?error=configuration");
   }
 
-  const allowed = await isAllowedEmail(email);
-  if (!allowed) redirect("/sign-up?error=permission");
-
   const origin = await getAuthOrigin();
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signUp({
@@ -123,12 +110,7 @@ export async function requestPasswordResetAction(formData: FormData) {
   const email = normalizeEmail(formData.get("email"));
   if (!email) redirect("/forgot-password?error=required");
 
-  if (
-    isSupabaseAuthConfigured() &&
-    isDatabaseConfigured() &&
-    getAdminEmail() &&
-    (await isAllowedEmail(email))
-  ) {
+  if (isSupabaseAuthConfigured()) {
     const origin = await getAuthOrigin();
     const { url, publishableKey } = getSupabaseAuthConfig();
     // Recovery links are frequently opened in a different browser than the one

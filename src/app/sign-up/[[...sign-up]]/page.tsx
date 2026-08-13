@@ -11,7 +11,6 @@ const errorMessages: Record<string, string> = {
   "email-rate": "Muitos e-mails foram solicitados. Aguarde alguns minutos e tente novamente.",
   "password-length": "A senha precisa ter entre 8 e 128 caracteres.",
   "password-match": "As duas senhas precisam ser iguais.",
-  permission: "Esse e-mail ainda não foi liberado pelo administrador.",
   required: "Preencha todos os campos.",
   signup: "Não foi possível criar a conta agora. Confira os dados e tente novamente."
 };
@@ -27,7 +26,7 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
         <Link className="back-link" href="/"><ArrowLeft size={16} /> Voltar</Link>
         <div className="landing-brand"><BrandMark /><span><strong>English</strong> Forward</span></div>
         <h1>Crie seu acesso.</h1>
-        <p>Use exatamente o e-mail que o administrador liberou para você.</p>
+        <p>Crie sua conta agora. O acesso ao curso será liberado pelo administrador.</p>
         <span className="security-note"><ShieldCheck size={17} /> Conta individual · progresso privado</span>
       </section>
       <section className="auth-panel">
@@ -49,14 +48,14 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
             <form className="auth-form" action={signUpAction}>
               <label htmlFor="sign-up-name">Primeiro nome</label>
               <input id="sign-up-name" name="firstName" autoComplete="given-name" required />
-              <label htmlFor="sign-up-email">E-mail liberado</label>
+              <label htmlFor="sign-up-email">E-mail</label>
               <input id="sign-up-email" name="email" type="email" autoComplete="email" required />
               <label htmlFor="sign-up-password">Senha</label>
               <input id="sign-up-password" name="password" type="password" minLength={8} maxLength={128} autoComplete="new-password" required />
               <label htmlFor="sign-up-confirm-password">Confirmar senha</label>
               <input id="sign-up-confirm-password" name="confirmPassword" type="password" minLength={8} maxLength={128} autoComplete="new-password" required />
               <small>Use entre 8 e 128 caracteres.</small>
-              <button className="primary-button" type="submit">Criar meu acesso</button>
+              <button className="primary-button" type="submit">Criar minha conta</button>
             </form>
             <p className="auth-switch">Já tem uma conta? <Link href="/sign-in">Entrar</Link></p>
           </div>

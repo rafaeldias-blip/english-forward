@@ -17,7 +17,7 @@ const errorMessages: Record<string, string> = {
 };
 
 const statusMessages: Record<string, string> = {
-  "check-email": "Enviamos um link de confirmação para seu e-mail. Abra-o para ativar a conta.",
+  "check-email": "Enviamos um link de confirmação. Depois de ativar a conta, o acesso ao curso ficará aguardando liberação.",
   "signed-out": "Você saiu da sua conta com segurança."
 };
 
