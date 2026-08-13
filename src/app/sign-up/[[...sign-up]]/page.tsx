@@ -55,7 +55,7 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
               <label htmlFor="sign-up-confirm-password">Confirmar senha</label>
               <input id="sign-up-confirm-password" name="confirmPassword" type="password" minLength={8} maxLength={128} autoComplete="new-password" required />
               <small>Use entre 8 e 128 caracteres.</small>
-              <button className="primary-button" type="submit">Criar meu acesso</button>
+              <button className="primary-button" type="submit">Criar minha conta</button>
             </form>
             <p className="auth-switch">Já tem uma conta? <Link href="/sign-in">Entrar</Link></p>
           </div>
