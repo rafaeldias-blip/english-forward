@@ -114,6 +114,7 @@
   .mobile-navigation-toggle { position: fixed; z-index: 40; top: 14px; left: 10px; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; color: #fff; background: var(--navy); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; box-shadow: 0 10px 28px rgba(11,25,44,.22); cursor: pointer; }
   .mobile-navigation-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .dashboard-header { padding-left: 48px; }
+  .profile-area { display: none; }
   .mobile-lessons-button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 11px 12px; margin-bottom: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 11px; text-align: left; cursor: pointer; }
   .mobile-lessons-button span { margin-left: auto; color: var(--muted); font-size: .82rem; }
   .mobile-close { display: grid; place-items: center; width: 36px; height: 36px; color: var(--ink); background: var(--surface-soft); border: 0; border-radius: 9px; }
@@ -140,7 +141,6 @@
   .dashboard-header { align-items: flex-start; }
   .dashboard-header h1 { font-size: 1.55rem; }
   .preview-badge { width: 35px; height: 35px; padding: 0; justify-content: center; overflow: hidden; color: var(--green); }
-  .admin-access-link { width: 35px; height: 35px; padding: 0; justify-content: center; overflow: hidden; }
   .sign-out-button { width: 35px; height: 35px; padding: 0; justify-content: center; }
   .sign-out-button span { display: none; }
   .preview-badge svg { flex: 0 0 auto; }

@@ -201,7 +201,10 @@ export function CourseDashboard({ userName, greeting, isAdmin = false, initialPr
       <div className="dashboard-shell">
         <aside className="app-sidebar">
           <div className="app-brand"><BrandMark /><span><strong>English</strong><small>Forward</small></span></div>
-          <nav className="app-nav" aria-label="Navegação principal">{navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "nav-item current" : "nav-item"} aria-current={activeSection === id ? "page" : undefined} onClick={() => selectSection(id)}><Icon size={18} />{label}</button>)}</nav>
+          <nav className="app-nav" aria-label="Navegação principal">
+            {navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "nav-item current" : "nav-item"} aria-current={activeSection === id ? "page" : undefined} onClick={() => selectSection(id)}><Icon size={18} />{label}</button>)}
+            {isAdmin && <Link className="nav-item" href="/admin"><Users size={18} />Gerenciar acessos</Link>}
+          </nav>
           <div className="streak-card"><Sparkles size={18} /><strong>{streak.currentStreakDays ? `Sequência: ${streak.currentStreakDays} dias` : "Comece sua sequência"}</strong><span>Maior sequência: {streak.longestStreakDays} dias</span></div>
         </aside>
 
@@ -210,14 +213,18 @@ export function CourseDashboard({ userName, greeting, isAdmin = false, initialPr
         {mobileNavigationOpen && (
           <MobileSectionDialog onClose={closeMobileNavigation} returnFocusRef={mobileNavigationButtonRef}>
             <div className="app-brand mobile-navigation-brand"><BrandMark /><span><strong>English</strong><small>Forward</small></span></div>
-            <nav className="app-nav mobile-navigation-links" aria-label="Navegação principal">{navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "nav-item current" : "nav-item"} aria-current={activeSection === id ? "page" : undefined} onClick={() => selectSection(id)}><Icon size={18} />{label}</button>)}</nav>
+            <nav className="app-nav mobile-navigation-links" aria-label="Navegação principal">
+              {navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "nav-item current" : "nav-item"} aria-current={activeSection === id ? "page" : undefined} onClick={() => selectSection(id)}><Icon size={18} />{label}</button>)}
+              {isAdmin && <Link className="nav-item" href="/admin" onClick={closeMobileNavigation}><Users size={18} />Gerenciar acessos</Link>}
+            </nav>
             <div className="streak-card mobile-navigation-streak"><Sparkles size={18} /><strong>{streak.currentStreakDays ? `Sequência: ${streak.currentStreakDays} dias` : "Comece sua sequência"}</strong><span>Maior sequência: {streak.longestStreakDays} dias</span></div>
+            <form className="mobile-navigation-signout" action={signOutAction}><button className="nav-item mobile-sign-out-button" type="submit"><LogOut size={18} />Sair da conta</button></form>
           </MobileSectionDialog>
         )}
 
         <section className="dashboard-content">
           <button ref={mobileNavigationButtonRef} className="mobile-navigation-toggle" type="button" aria-haspopup="dialog" aria-expanded={mobileNavigationOpen} aria-label="Abrir menu principal" onClick={() => setMobileNavigationOpen(true)}><Menu size={20} /><span>Menu</span></button>
-          <header className="dashboard-header"><div><p className="eyebrow">{currentSectionCopy.eyebrow}</p><h1>{activeSection === "overview" ? `${greeting}, ${userName}` : currentSectionCopy.title}</h1><p>{activeSection === "overview" ? currentSectionCopy.title : currentSectionCopy.description}</p></div><div className="profile-area">{isAdmin && <Link className="admin-access-link" href="/admin"><Users size={16} /> Gerenciar acessos</Link>}<form action={signOutAction}><button className="sign-out-button" type="submit" aria-label="Sair da conta"><LogOut size={17} /><span>Sair</span></button></form></div></header>
+          <header className="dashboard-header"><div><p className="eyebrow">{currentSectionCopy.eyebrow}</p><h1>{activeSection === "overview" ? `${greeting}, ${userName}` : currentSectionCopy.title}</h1><p>{activeSection === "overview" ? currentSectionCopy.title : currentSectionCopy.description}</p></div><div className="profile-area"><form action={signOutAction}><button className="sign-out-button" type="submit" aria-label="Sair da conta"><LogOut size={17} /><span>Sair</span></button></form></div></header>
           <button ref={mobileLessonsButtonRef} className="mobile-lessons-button" type="button" aria-haspopup="dialog" aria-expanded={mobileLessonsOpen} onClick={() => setMobileLessonsOpen(true)}><Menu size={18} /> Abrir aulas <span>Aula {selectedLesson.number} de {course.totalLessons}</span></button>
 
           {activeSection === "overview" && <OverviewScreen course={course} lesson={selectedLesson} resource={selectedResource} currentModuleTitle={currentModule?.title} completion={completion} completedLessonIds={completedLessonIds} positionSeconds={positionSeconds} onContinue={() => { setLessonTab("theory"); setActiveSection("lessons"); }} onOpenActivity={(tab) => { setLessonTab(tab); setActiveSection("lessons"); }} onQuiz={() => setActiveSection("assessments")} />}

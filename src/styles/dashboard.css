@@ -56,6 +56,7 @@
   border: 0;
   border-radius: 10px;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition: color 180ms ease, background 180ms ease, transform 180ms ease;
 }
@@ -170,8 +171,6 @@
 .dashboard-header h1 { margin: 0 0 4px; font-size: clamp(1.5rem,2.3vw,2rem); line-height: 1.1; }
 .dashboard-header > div > p:last-child { margin: 0; color: var(--muted); }
 .profile-area { display: flex; align-items: center; gap: 10px; }
-.admin-access-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; color: var(--blue); background: #e7edff; border-radius: 9px; font-size: .82rem; font-weight: 750; text-decoration: none; transition: transform 180ms ease, background 180ms ease; }
-.admin-access-link:hover { background: #dbe5ff; transform: translateY(-1px); }
 .sign-out-button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font: inherit; font-size: .82rem; font-weight: 750; transition: color 180ms ease, background 180ms ease, transform 180ms ease; }
 .sign-out-button:hover { color: var(--ink); background: var(--surface-soft); transform: translateY(-1px); }
 .preview-badge { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; color: var(--green); background: #e8f7f1; border-radius: 99px; font-size: .82rem; }
@@ -440,6 +439,9 @@
 .mobile-navigation-brand { padding-bottom: 18px; }
 .mobile-navigation-links { margin-bottom: 20px; }
 .mobile-navigation-streak { margin-top: auto; }
+.mobile-navigation-signout { width: 100%; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); }
+.mobile-sign-out-button { color: #ffd2c5; }
+.mobile-sign-out-button:hover { color: #fff; background: rgba(255,87,34,.18); }
 .mobile-lesson-drawer { width: min(315px,88vw); height: 100%; padding: 20px 14px; overflow-y: auto; background: var(--surface); box-shadow: 18px 0 40px rgba(5,13,25,.2); animation: drawer-in 240ms cubic-bezier(.2,.75,.25,1) both; }
 .lesson-modal-backdrop { place-items: center; padding: 18px; }
 .lesson-modal { width: min(700px,100%); padding: 20px; background: var(--surface); border-radius: 18px; box-shadow: 0 30px 80px rgba(5,13,25,.3); animation: modal-in 260ms cubic-bezier(.2,.75,.25,1) both; }
