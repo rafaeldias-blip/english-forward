@@ -11,6 +11,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { LessonQuiz } from "@/components/lesson-quiz";
 import { LessonMenu } from "@/components/dashboard/lesson-menu";
 import { MobileLessonDialog } from "@/components/dashboard/mobile-lesson-dialog";
+import { MobileSectionDialog } from "@/components/dashboard/mobile-section-dialog";
 import { LibraryScreen, LessonScreen, OverviewScreen, ProgressScreen, StudyGuideScreen } from "@/components/dashboard/screens";
 import type { DashboardSection, LessonTab } from "@/components/dashboard/types";
 import { courses, findLesson, getCourseLessons, getFirstLesson, type CourseId } from "@/lib/course-data";
@@ -60,10 +61,12 @@ export function CourseDashboard({ userName, greeting, isAdmin = false, initialPr
   });
   const [activeSection, setActiveSection] = useState<DashboardSection>("overview");
   const [lessonTab, setLessonTab] = useState<LessonTab>("theory");
+  const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
   const [mobileLessonsOpen, setMobileLessonsOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const pendingStudySeconds = useRef(0);
+  const mobileNavigationButtonRef = useRef<HTMLButtonElement>(null);
   const mobileLessonsButtonRef = useRef<HTMLButtonElement>(null);
 
   const course = courses[courseId];
@@ -76,7 +79,13 @@ export function CourseDashboard({ userName, greeting, isAdmin = false, initialPr
   const positionSeconds = positionByCourse[courseId];
   const currentModule = course.modules.find((module) => module.lessons.some((lesson) => lesson.id === selectedLesson.id));
   const currentSectionCopy = sectionCopy[activeSection];
+  const closeMobileNavigation = useCallback(() => setMobileNavigationOpen(false), []);
   const closeMobileLessons = useCallback(() => setMobileLessonsOpen(false), []);
+
+  function selectSection(section: DashboardSection) {
+    setActiveSection(section);
+    closeMobileNavigation();
+  }
 
   useEffect(() => {
     if (!toast) return;
@@ -192,16 +201,23 @@ export function CourseDashboard({ userName, greeting, isAdmin = false, initialPr
       <div className="dashboard-shell">
         <aside className="app-sidebar">
           <div className="app-brand"><BrandMark /><span><strong>English</strong><small>Forward</small></span></div>
-          <nav className="app-nav" aria-label="Navegação principal">{navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "nav-item current" : "nav-item"} aria-current={activeSection === id ? "page" : undefined} onClick={() => setActiveSection(id)}><Icon size={18} />{label}</button>)}</nav>
+          <nav className="app-nav" aria-label="Navegação principal">{navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "nav-item current" : "nav-item"} aria-current={activeSection === id ? "page" : undefined} onClick={() => selectSection(id)}><Icon size={18} />{label}</button>)}</nav>
           <div className="streak-card"><Sparkles size={18} /><strong>{streak.currentStreakDays ? `Sequência: ${streak.currentStreakDays} dias` : "Comece sua sequência"}</strong><span>Maior sequência: {streak.longestStreakDays} dias</span></div>
         </aside>
 
         <aside className="lesson-sidebar" aria-label="Menu de aulas"><LessonMenu {...menuProps} /></aside>
         {mobileLessonsOpen && <MobileLessonDialog onClose={closeMobileLessons} returnFocusRef={mobileLessonsButtonRef}><LessonMenu {...menuProps} onClose={closeMobileLessons} /></MobileLessonDialog>}
+        {mobileNavigationOpen && (
+          <MobileSectionDialog onClose={closeMobileNavigation} returnFocusRef={mobileNavigationButtonRef}>
+            <div className="app-brand mobile-navigation-brand"><BrandMark /><span><strong>English</strong><small>Forward</small></span></div>
+            <nav className="app-nav mobile-navigation-links" aria-label="Navegação principal">{navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "nav-item current" : "nav-item"} aria-current={activeSection === id ? "page" : undefined} onClick={() => selectSection(id)}><Icon size={18} />{label}</button>)}</nav>
+            <div className="streak-card mobile-navigation-streak"><Sparkles size={18} /><strong>{streak.currentStreakDays ? `Sequência: ${streak.currentStreakDays} dias` : "Comece sua sequência"}</strong><span>Maior sequência: {streak.longestStreakDays} dias</span></div>
+          </MobileSectionDialog>
+        )}
 
         <section className="dashboard-content">
+          <button ref={mobileNavigationButtonRef} className="mobile-navigation-toggle" type="button" aria-haspopup="dialog" aria-expanded={mobileNavigationOpen} aria-label="Abrir menu principal" onClick={() => setMobileNavigationOpen(true)}><Menu size={20} /><span>Menu</span></button>
           <header className="dashboard-header"><div><p className="eyebrow">{currentSectionCopy.eyebrow}</p><h1>{activeSection === "overview" ? `${greeting}, ${userName}` : currentSectionCopy.title}</h1><p>{activeSection === "overview" ? currentSectionCopy.title : currentSectionCopy.description}</p></div><div className="profile-area">{isAdmin && <Link className="admin-access-link" href="/admin"><Users size={16} /> Gerenciar acessos</Link>}<form action={signOutAction}><button className="sign-out-button" type="submit" aria-label="Sair da conta"><LogOut size={17} /><span>Sair</span></button></form></div></header>
-          <nav className="mobile-section-nav" aria-label="Telas do curso">{navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? "active" : ""} onClick={() => setActiveSection(id)}><Icon size={17} /><span>{label}</span></button>)}</nav>
           <button ref={mobileLessonsButtonRef} className="mobile-lessons-button" type="button" aria-haspopup="dialog" aria-expanded={mobileLessonsOpen} onClick={() => setMobileLessonsOpen(true)}><Menu size={18} /> Abrir aulas <span>Aula {selectedLesson.number} de {course.totalLessons}</span></button>
 
           {activeSection === "overview" && <OverviewScreen course={course} lesson={selectedLesson} resource={selectedResource} currentModuleTitle={currentModule?.title} completion={completion} completedLessonIds={completedLessonIds} positionSeconds={positionSeconds} onContinue={() => { setLessonTab("theory"); setActiveSection("lessons"); }} onOpenActivity={(tab) => { setLessonTab(tab); setActiveSection("lessons"); }} onQuiz={() => setActiveSection("assessments")} />}
@@ -210,7 +226,7 @@ export function CourseDashboard({ userName, greeting, isAdmin = false, initialPr
           {activeSection === "assessments" && <LessonQuiz courseId={courseId} lessonId={selectedLesson.id} lessonTitle={selectedLesson.title} resource={selectedResource} />}
           {activeSection === "progress" && <ProgressScreen course={course} completion={completion} completedLessonIds={completedLessonIds} currentStreakDays={streak.currentStreakDays} longestStreakDays={streak.longestStreakDays} totalStudySeconds={streak.totalStudySeconds} />}
           {activeSection === "library" && <LibraryScreen course={course} lessonResources={lessonResources} readingBooks={readingBooks} onLessonOpen={chooseLesson} />}
-          <footer className="security-footer"><ShieldCheck size={16} /> Sessão individual · áudio não armazenado · material protegido</footer>
+          <footer className="security-footer"><ShieldCheck size={16} /> Sessão individual</footer>
         </section>
       </div>
       {toast && <div className="toast" role="status">{toast}</div>}

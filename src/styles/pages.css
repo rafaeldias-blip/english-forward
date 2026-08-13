@@ -5,6 +5,7 @@
 .landing-kicker { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 15px; color: var(--blue); font-weight: 750; }
 .landing-card h1 { max-width: 720px; margin: 0; font-size: clamp(2.2rem,6vw,4.6rem); line-height: .99; letter-spacing: -.05em; }
 .landing-lead { max-width: 650px; margin: 22px 0 0; color: var(--muted); font-size: clamp(1rem,2vw,1.2rem); line-height: 1.6; }
+.landing-lead-mobile { display: none; }
 .landing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0; }
 .landing-points { display: flex; flex-wrap: wrap; gap: 12px 24px; color: var(--muted); }
 .landing-points span { display: inline-flex; align-items: center; gap: 8px; }
@@ -110,9 +111,9 @@
   .dashboard-shell { grid-template-columns: minmax(0,1fr); min-height: 100vh; border: 0; border-radius: 0; }
   .app-sidebar, .lesson-sidebar { display: none; }
   .dashboard-content { padding: 18px 15px 28px; }
-  .mobile-section-nav { display: grid; grid-template-columns: repeat(6, minmax(68px,1fr)); gap: 5px; padding: 5px; margin-bottom: 10px; overflow-x: auto; background: var(--navy); border-radius: 12px; }
-  .mobile-section-nav button { display: grid; justify-items: center; gap: 4px; min-width: 65px; padding: 8px 5px; color: #bfcde0; background: transparent; border: 0; border-radius: 8px; cursor: pointer; font-size: .68rem; }
-  .mobile-section-nav button.active { color: #fff; background: rgba(255,255,255,.13); }
+  .mobile-navigation-toggle { position: fixed; z-index: 40; top: 14px; left: 10px; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; color: #fff; background: var(--navy); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; box-shadow: 0 10px 28px rgba(11,25,44,.22); cursor: pointer; }
+  .mobile-navigation-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dashboard-header { padding-left: 48px; }
   .mobile-lessons-button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 11px 12px; margin-bottom: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 11px; text-align: left; cursor: pointer; }
   .mobile-lessons-button span { margin-left: auto; color: var(--muted); font-size: .82rem; }
   .mobile-close { display: grid; place-items: center; width: 36px; height: 36px; color: var(--ink); background: var(--surface-soft); border: 0; border-radius: 9px; }
@@ -181,6 +182,9 @@
   .lesson-modal-actions > * { width: 100%; }
   .landing-card { border-radius: 20px; }
   .landing-card h1 { font-size: 2.6rem; }
+  .landing-lead-desktop { display: none; }
+  .landing-lead-mobile { display: block; }
+  .landing-tracks, .landing-catalog-point { display: none; }
   .admin-shell { padding: 0; }
   .admin-header { border-radius: 0 0 20px 20px; padding: 22px 18px; }
   .admin-grid, .admin-message, .admin-security-note { margin-left: 14px; margin-right: 14px; }
